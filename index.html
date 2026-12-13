@@ -1,25 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My p5 Phone Sketch</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      background: #141414;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- p5.js 2.x -->
-  <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
+<title>Traces of Light — Documentation</title>
 
-  <!-- p5-phone: the permission tap and gesture lock -->
-  <script src="https://cdn.jsdelivr.net/npm/p5-phone@1.16.1/dist/p5-phone.min.js"></script>
+<!-- EDIT: one sentence about the project, used by search engines and link previews. -->
+<meta name="description" content="[ADD ONE-SENTENCE DESCRIPTION OF THE PROJECT]">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06050b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <script src="sketch.js"></script>
+
+<body id="top">
+
+<!--
+  ============================================================================
+  TRACES OF LIGHT — documentation site
+  ============================================================================
+
+  PASS 1 of 2 is built: the atmosphere, the navigation, and every part of
+  Section 01 / Overview. Development and Technical are stubs at the bottom.
+
+  ---------------------------------------------------------------------------
+  WHAT TO REPLACE (search for "EDIT:" to jump to each one)
+  ---------------------------------------------------------------------------
+  1.  <title>  and  <meta name="description">          — above
+  2.  KEY IMAGE        assets/images/hero.jpg
+  3.  VIDEO            put the embed URL in data-embed on .video__frame
+  4.  DESCRIPTION      three <p class="ph"> inside #about
+  5.  TRY THE PROJECT  href on .cta__btn, the device chips, the instructions
+  6.  STILLS           four <figure class="frame"> inside .gallery
+  7.  DEVELOPMENT      built in pass 2
+  8.  TECHNICAL        built in pass 2
+
+  ---------------------------------------------------------------------------
+  HOW PLACEHOLDERS WORK
+  ---------------------------------------------------------------------------
+  Anything you are meant to replace is written [LIKE THIS] and carries the
+  class "ph", which draws the dashed underline. When you write your own text,
+  delete the class="ph" so the underline goes away. Nothing else to do.
+
+  Images: each frame has an empty glass panel showing the file name it wants.
+  Drop your file in assets/images/, then swap the panel for the <img> line
+  that sits commented out right below it.
+  ============================================================================
+-->
+
+<a class="skip-link" href="#overview">Skip to content</a>
+
+<!-- ==========================================================================
+     ATMOSPHERE — fixed, behind everything, never interactive
+     ========================================================================== -->
+<div class="atmosphere" aria-hidden="true">
+  <div class="veil veil--a"><span></span></div>
+  <div class="veil veil--b"><span></span></div>
+  <div class="veil veil--c"><span></span></div>
+  <div class="veil veil--warm"><span></span></div>
+  <div class="bokeh" id="bokeh"></div>
+  <div class="vignette"></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-light" id="cursorLight" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     NAVIGATION
+     ========================================================================== -->
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Sections">
+    <a class="nav__mark" href="#top" aria-label="Traces of Light, back to top">
+      <span class="nav__drop" aria-hidden="true"></span>
+      <span class="nav__word">Traces of Light</span>
+    </a>
+
+    <ul class="nav__list">
+      <li><a class="nav__link" href="#overview" data-nav="overview"><span class="nav__num" aria-hidden="true">01</span><span>Overview</span></a></li>
+      <li><a class="nav__link" href="#development" data-nav="development"><span class="nav__num" aria-hidden="true">02</span><span>Development</span></a></li>
+      <li><a class="nav__link" href="#technical" data-nav="technical"><span class="nav__num" aria-hidden="true">03</span><span>Technical</span></a></li>
+    </ul>
+
+    <span class="nav__glow" id="navGlow" aria-hidden="true"></span>
+  </nav>
+</header>
+
+<main>
+
+<!-- ==========================================================================
+     SECTION 01 — OVERVIEW
+     ========================================================================== -->
+<section class="section hero" id="overview" data-section="overview">
+
+  <div class="shell hero__grid">
+
+    <div class="hero__head">
+      <p class="eyebrow">
+        <span class="eyebrow__num">01</span>
+        <span class="eyebrow__rule" aria-hidden="true"></span>
+        <span>Overview</span>
+      </p>
+
+      <h1 class="hero__title">
+        <span class="hero__title-line">Traces</span>
+        <span class="hero__title-line hero__title-line--b">of <em>Light</em></span>
+      </h1>
+
+      <!-- EDIT: one sentence. What is it, in your words? -->
+      <p class="hero__lede ph">[ADD ONE-SENTENCE DESCRIPTION OF THE PROJECT]</p>
+
+      <!-- EDIT: change or delete these three. -->
+      <p class="hero__meta">
+        <span class="ph">[PROJECT TYPE]</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="ph">[YEAR]</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="ph">[YOUR NAME]</span>
+      </p>
+    </div>
+
+    <!-- ---------------------------------------------------------------------
+         KEY IMAGE
+         EDIT: drop your file at assets/images/hero.jpg, then delete the
+         .frame__empty block and uncomment the <img> underneath it.
+         --------------------------------------------------------------------- -->
+    <figure class="frame frame--hero">
+      <div class="frame__media">
+        <div class="frame__empty">
+          <span class="frame__empty-label">Key image</span>
+          <span class="frame__file">assets/images/hero.jpg</span>
+        </div>
+        <!-- <img src="assets/images/hero.jpg" alt="[DESCRIBE THE KEY IMAGE]" fetchpriority="high" decoding="async"> -->
+        <span class="frame__sheen" aria-hidden="true"></span>
+      </div>
+      <figcaption class="frame__cap"><span class="ph">[KEY IMAGE CAPTION]</span></figcaption>
+    </figure>
+
+    <span class="hero__ghost" aria-hidden="true"></span>
+
+    <a class="scroll-cue" href="#film">
+      <span class="scroll-cue__rail" aria-hidden="true"><span class="scroll-cue__dot"></span></span>
+      <span class="scroll-cue__text">Scroll</span>
+    </a>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------------------
+     THE FILM
+     -------------------------------------------------------------------------- -->
+<section class="section film" id="film" aria-labelledby="film-title">
+  <div class="shell">
+
+    <div class="block-head">
+      <p class="label">Film</p>
+      <h2 class="h2" id="film-title">The project,<br><em>moving.</em></h2>
+      <p class="block-head__note ph">[ADD A SHORT LINE ABOUT THE VIDEO]</p>
+    </div>
+
+    <!-- EDIT: put your YouTube or Vimeo EMBED url in data-embed, e.g.
+         data-embed="https://www.youtube-nocookie.com/embed/XXXXXXXXXXX"
+         Leave it empty and the play button just says the URL is missing. -->
+    <div class="video glass" data-video data-embed="">
+      <div class="video__poster" aria-hidden="true">
+        <span class="video__wash"></span>
+        <span class="video__wash video__wash--b"></span>
+      </div>
+
+      <button class="video__play" type="button">
+        <span class="video__tri" aria-hidden="true"></span>
+        <span class="u-visually-hidden">Play the project film</span>
+      </button>
+
+      <span class="video__tag">Project film</span>
+      <span class="video__len ph">[RUN TIME]</span>
+
+      <p class="video__notice" id="videoNotice" hidden>
+        <span class="ph">[ADD YOUR EMBED URL IN data-embed ON THIS FRAME]</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------------------
+     DESCRIPTION
+     -------------------------------------------------------------------------- -->
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="shell about__grid">
+
+    <div class="about__side">
+      <p class="label" id="about-title">About the project</p>
+      <p class="about__aside ph">[OPTIONAL: ONE SHORT LINE, A DATE, OR A TITLE]</p>
+    </div>
+
+    <div class="about__body">
+      <!-- EDIT: three short paragraphs. Delete class="ph" when you write them. -->
+      <p class="about__p reveal reveal--blur ph">[ADD PROJECT DESCRIPTION HERE]</p>
+      <p class="about__p reveal reveal--blur ph">[ADD SECOND PARAGRAPH HERE]</p>
+      <p class="about__p reveal reveal--blur ph">[ADD THIRD PARAGRAPH HERE]</p>
+    </div>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------------------
+     TRY THE PROJECT
+     -------------------------------------------------------------------------- -->
+<section class="section try" id="try" aria-labelledby="try-title">
+  <div class="shell">
+    <div class="cta glass reveal">
+      <span class="cta__blob cta__blob--a" aria-hidden="true"></span>
+      <span class="cta__blob cta__blob--b" aria-hidden="true"></span>
+
+      <div class="cta__text">
+        <p class="label" id="try-title">Try the project</p>
+        <h2 class="cta__title">Come <em>closer.</em></h2>
+      </div>
+
+      <div class="cta__action">
+        <!-- EDIT: replace href with your live project URL.
+             By default it points at the phone sketch in /sketch/. -->
+        <a class="cta__btn" href="sketch/" target="_blank" rel="noopener">
+          <span class="cta__btn-label">Explore the project</span>
+          <span class="cta__btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <p class="cta__url ph">[ADD LIVE PROJECT URL]</p>
+      </div>
+
+      <div class="cta__requires">
+        <!-- EDIT: what someone needs in front of them. Delete any chip you don't use. -->
+        <span class="chip ph">[DEVICE]</span>
+        <span class="chip ph">[HOW MANY PEOPLE]</span>
+        <span class="chip ph">[TIME]</span>
+        <p class="cta__note ph">[ADD INSTRUCTIONS: WHAT SHOULD SOMEONE DO, AND WITH WHAT?]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- --------------------------------------------------------------------------
+     STILLS
+     -------------------------------------------------------------------------- -->
+<section class="section stills" aria-labelledby="stills-title">
+  <div class="shell">
+
+    <div class="stills__head">
+      <h2 class="label" id="stills-title">Stills</h2>
+      <span class="stills__count">04 <span aria-hidden="true">/</span> Images</span>
+    </div>
+
+    <!-- EDIT: four images. Same swap as the key image: files in
+         assets/images/, then uncomment the <img> and delete .frame__empty.
+         Each one wants a different shape, so keep them in these four slots. -->
+    <div class="gallery">
+
+      <figure class="frame g g--1 reveal">
+        <div class="frame__media">
+          <div class="frame__empty">
+            <span class="frame__empty-label">Still 01</span>
+            <span class="frame__file">assets/images/still-01.jpg</span>
+          </div>
+          <!-- <img src="assets/images/still-01.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+          <span class="frame__sheen" aria-hidden="true"></span>
+          <span class="frame__id">01</span>
+        </div>
+        <figcaption class="frame__cap"><span class="ph">[CAPTION 01]</span></figcaption>
+      </figure>
+
+      <figure class="frame g g--2 reveal" style="--i:1">
+        <div class="frame__media">
+          <div class="frame__empty">
+            <span class="frame__empty-label">Still 02</span>
+            <span class="frame__file">assets/images/still-02.jpg</span>
+          </div>
+          <!-- <img src="assets/images/still-02.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+          <span class="frame__sheen" aria-hidden="true"></span>
+          <span class="frame__id">02</span>
+        </div>
+        <figcaption class="frame__cap"><span class="ph">[CAPTION 02]</span></figcaption>
+      </figure>
+
+      <figure class="frame g g--3 reveal" style="--i:2">
+        <div class="frame__media">
+          <div class="frame__empty">
+            <span class="frame__empty-label">Still 03</span>
+            <span class="frame__file">assets/images/still-03.jpg</span>
+          </div>
+          <!-- <img src="assets/images/still-03.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+          <span class="frame__sheen" aria-hidden="true"></span>
+          <span class="frame__id">03</span>
+        </div>
+        <figcaption class="frame__cap"><span class="ph">[CAPTION 03]</span></figcaption>
+      </figure>
+
+      <figure class="frame g g--4 reveal" style="--i:3">
+        <div class="frame__media">
+          <div class="frame__empty">
+            <span class="frame__empty-label">Still 04</span>
+            <span class="frame__file">assets/images/still-04.jpg</span>
+          </div>
+          <!-- <img src="assets/images/still-04.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+          <span class="frame__sheen" aria-hidden="true"></span>
+          <span class="frame__id">04</span>
+        </div>
+        <figcaption class="frame__cap"><span class="ph">[CAPTION 04]</span></figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 02 — DEVELOPMENT  (pass 2)
+     ========================================================================== -->
+<section class="section pending" id="development" data-section="development" aria-labelledby="dev-title">
+  <div class="shell">
+    <p class="eyebrow">
+      <span class="eyebrow__num">02</span>
+      <span class="eyebrow__rule" aria-hidden="true"></span>
+      <span>Development</span>
+    </p>
+    <h2 class="h2" id="dev-title">Development</h2>
+    <p class="pending__note ph">[THIS SECTION IS BUILT IN PASS 2: THE THREE STAGES, THEIR DATES, IMAGES, OBSERVATIONS AND CHANGES]</p>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     SECTION 03 — TECHNICAL  (pass 2)
+     ========================================================================== -->
+<section class="section pending" id="technical" data-section="technical" aria-labelledby="tech-title">
+  <div class="shell">
+    <p class="eyebrow">
+      <span class="eyebrow__num">03</span>
+      <span class="eyebrow__rule" aria-hidden="true"></span>
+      <span>Technical</span>
+    </p>
+    <h2 class="h2" id="tech-title">Technical</h2>
+    <p class="pending__note ph">[THIS SECTION IS BUILT IN PASS 2: THE SYSTEM DIAGRAM, THE EXPLANATION, THE CODE LINK AND THE TOOLS]</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <span class="footer__mark">Traces of Light</span>
+    <span class="footer__meta ph">[COURSE, YEAR, OR CREDITS]</span>
+    <a class="footer__top" href="#overview">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<noscript>
+  <style>
+    .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  </style>
+</noscript>
+
+<script src="script.js"></script>
 </body>
 </html>
