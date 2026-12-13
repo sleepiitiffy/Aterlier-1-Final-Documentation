@@ -137,11 +137,11 @@ a { color: inherit; text-decoration: none; }
   inset: -30%;
   transform:
     translate3d(
-      calc((var(--mx) - .5) * var(--px, 46px)),
-      calc((var(--my) - .5) * var(--py, 34px)),
+      calc((var(--mx) - .5) * var(--px, 90px)),
+      calc((var(--my) - .5) * var(--py, 70px)),
       0
     );
-  transition: transform 1.4s var(--ease);
+  transition: transform .9s var(--ease);
 }
 
 .veil > span {
@@ -151,55 +151,55 @@ a { color: inherit; text-decoration: none; }
   width: var(--s, 60vmax);
   height: calc(var(--s, 60vmax) * var(--ar, .8));
   border-radius: 50%;
-  background: radial-gradient(closest-side, var(--c), transparent 72%);
+  background: radial-gradient(closest-side, var(--c), transparent 84%);
   opacity: var(--o, .6);
   animation: drift var(--dur, 42s) ease-in-out infinite alternate;
   will-change: transform;
 }
 
-.veil--a { --px: 54px; --py: 40px; }
+.veil--a { --px: 108px; --py: 82px; }
 .veil--a > span {
-  --x: -14%; --y: -22%;
-  --s: 78vmax; --ar: .78;
-  --c: rgba(58, 108, 255, .52);
-  --o: .85;
-  --dur: 38s;
+  --x: -18%; --y: -26%;
+  --s: 96vmax; --ar: .82;
+  --c: rgba(58, 108, 255, .5);
+  --o: .9;
+  --dur: 27s;
 }
 
-.veil--b { --px: 40px; --py: 30px; }
+.veil--b { --px: 80px; --py: 60px; }
 .veil--b > span {
-  --x: 46%; --y: -4%;
-  --s: 64vmax; --ar: .9;
-  --c: rgba(150, 108, 255, .46);
-  --o: .8;
-  --dur: 47s;
+  --x: 44%; --y: -8%;
+  --s: 78vmax; --ar: .95;
+  --c: rgba(150, 108, 255, .44);
+  --o: .85;
+  --dur: 33s;
   animation-delay: -12s;
 }
 
-.veil--c { --px: 66px; --py: 44px; }
+.veil--c { --px: 134px; --py: 92px; }
 .veil--c > span {
-  --x: 16%; --y: 48%;
-  --s: 72vmax; --ar: .72;
-  --c: rgba(255, 78, 190, .34);
-  --o: .78;
-  --dur: 54s;
+  --x: 12%; --y: 46%;
+  --s: 86vmax; --ar: .76;
+  --c: rgba(255, 78, 190, .32);
+  --o: .82;
+  --dur: 38s;
   animation-delay: -24s;
 }
 
-.veil--warm { --px: 84px; --py: 56px; }
+.veil--warm { --px: 156px; --py: 108px; }
 .veil--warm > span {
-  --x: 58%; --y: 52%;
-  --s: 40vmax; --ar: 1;
+  --x: 56%; --y: 50%;
+  --s: 48vmax; --ar: 1;
   --c: rgba(255, 172, 116, .2);
-  --o: .7;
-  --dur: 61s;
+  --o: .75;
+  --dur: 31s;
   animation-delay: -8s;
 }
 
 @keyframes drift {
   0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(4%, -3.5%, 0) scale(1.09); }
-  100% { transform: translate3d(-3.5%, 4.5%, 0) scale(.95); }
+  50%  { transform: translate3d(9%, -7.5%, 0) scale(1.18); }
+  100% { transform: translate3d(-7%, 9%, 0) scale(.92); }
 }
 
 /* Bokeh orbs are built in script.js so they can be parallaxed. */
@@ -679,6 +679,15 @@ a { color: inherit; text-decoration: none; }
   padding-bottom: clamp(88px, 12vh, 132px);
 }
 
+.hero__sticky {
+  /* Left edge of the content column, for things that are positioned
+     against the full-width hero rather than the paragraph column. */
+  --edge: max(var(--gutter), calc((100% - var(--shell)) / 2 + var(--gutter)));
+  width: 100%;
+}
+
+.hero__eyebrow { margin-bottom: clamp(16px, 3vh, 28px); }
+
 .hero__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -727,7 +736,7 @@ a { color: inherit; text-decoration: none; }
   grid-column: 7 / -1;
   align-self: start;
   z-index: 1;
-  transition: box-shadow .6s var(--ease); /* parallax sets transform every frame */
+  transition: box-shadow .6s var(--ease); /* the morph sets transform every frame */
   --r: 50% 50% 46% 54% / 46% 50% 50% 54%;
   border-radius: 50% 50% 46% 54% / 46% 50% 50% 54%;
   padding: clamp(9px, 1.2vw, 16px);
@@ -768,7 +777,7 @@ a { color: inherit; text-decoration: none; }
 
 .scroll-cue {
   position: absolute;
-  left: max(var(--gutter), calc((100% - var(--shell)) / 2 + var(--gutter)));
+  left: var(--edge, var(--gutter));
   bottom: clamp(10px, 2.4vh, 26px);
   z-index: 3;
   display: inline-flex;
@@ -806,6 +815,63 @@ a { color: inherit; text-decoration: none; }
   30%  { opacity: 1; }
   70%  { opacity: 1; }
   100% { transform: translateY(46px); opacity: 0; }
+}
+
+
+/* Desktop: the hero becomes a tall stage. The inner block sticks for the
+   extra 72svh while script.js morphs the title and the key image. */
+@media (min-width: 861px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    height: 172svh;
+    padding: 0;
+  }
+  .hero__sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding-top: clamp(104px, 15vh, 168px);
+    padding-bottom: clamp(88px, 12vh, 132px);
+  }
+  .hero__eyebrow {
+    position: absolute;
+    top: clamp(96px, 14vh, 148px);
+    left: var(--edge);
+    z-index: 3;
+  }
+  .hero__title {
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  .frame--hero {
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+}
+
+/* Anyone who asked for less motion gets the plain hero: no tall stage, no
+   sticky block, no morph. script.js leaves it alone too. */
+@media (min-width: 861px) and (prefers-reduced-motion: reduce) {
+  .hero {
+    display: flex;
+    height: auto;
+    min-height: 100svh;
+    padding-top: clamp(104px, 15vh, 168px);
+    padding-bottom: clamp(88px, 12vh, 132px);
+  }
+  .hero__sticky {
+    position: static;
+    height: auto;
+    display: block;
+  }
+  .hero__eyebrow {
+    position: static;
+    margin-bottom: clamp(16px, 3vh, 28px);
+  }
 }
 
 

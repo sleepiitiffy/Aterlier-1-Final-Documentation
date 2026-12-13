@@ -97,56 +97,62 @@
      ========================================================================== -->
 <section class="section hero" id="overview" data-section="overview">
 
-  <div class="shell hero__grid">
+  <!-- The hero is taller than the screen: the inner block sticks while the
+       title collapses and the key image comes forward. Desktop only. -->
+  <div class="hero__sticky">
 
-    <div class="hero__head">
-      <p class="eyebrow">
-        <span class="eyebrow__num">01</span>
-        <span class="eyebrow__rule" aria-hidden="true"></span>
-        <span>Overview</span>
-      </p>
+    <p class="eyebrow hero__eyebrow">
+      <span class="eyebrow__num">01</span>
+      <span class="eyebrow__rule" aria-hidden="true"></span>
+      <span>Overview</span>
+    </p>
 
-      <h1 class="hero__title">
-        <span class="hero__title-line">Traces</span>
-        <span class="hero__title-line hero__title-line--b">of <em>Light</em></span>
-      </h1>
+    <div class="shell hero__grid">
 
-      <!-- EDIT: one sentence. What is it, in your words? -->
-      <p class="hero__lede ph">[ADD ONE-SENTENCE DESCRIPTION OF THE PROJECT]</p>
+      <div class="hero__head">
+        <h1 class="hero__title">
+          <span class="hero__title-line">Traces</span>
+          <span class="hero__title-line hero__title-line--b">of <em>Light</em></span>
+        </h1>
 
-      <!-- EDIT: change or delete these three. -->
-      <p class="hero__meta">
-        <span class="ph">[PROJECT TYPE]</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span class="ph">[YEAR]</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span class="ph">[YOUR NAME]</span>
-      </p>
+        <!-- EDIT: one sentence. What is it, in your words? -->
+        <p class="hero__lede ph">[ADD ONE-SENTENCE DESCRIPTION OF THE PROJECT]</p>
+
+        <!-- EDIT: change or delete these three. -->
+        <p class="hero__meta">
+          <span class="ph">Atelier 1</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="ph">2026</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="ph">Tiffany Mou</span>
+        </p>
+      </div>
+
+      <!-- -------------------------------------------------------------------
+           KEY IMAGE
+           EDIT: drop your file at assets/images/hero.jpg, then delete the
+           .frame__empty block and uncomment the <img> underneath it.
+           ------------------------------------------------------------------- -->
+      <figure class="frame frame--hero">
+        <div class="frame__media">
+          <div class="frame__empty">
+            <span class="frame__empty-label">Key image</span>
+            <span class="frame__file">assets/images/hero.jpg</span>
+          </div>
+          <!-- <img src="assets/images/hero.jpg" alt="[DESCRIBE THE KEY IMAGE]" fetchpriority="high" decoding="async"> -->
+          <span class="frame__sheen" aria-hidden="true"></span>
+        </div>
+        <figcaption class="frame__cap"><span class="ph">[KEY IMAGE CAPTION]</span></figcaption>
+      </figure>
+
+      <span class="hero__ghost" aria-hidden="true"></span>
+
+      <a class="scroll-cue" href="#film">
+        <span class="scroll-cue__rail" aria-hidden="true"><span class="scroll-cue__dot"></span></span>
+        <span class="scroll-cue__text">Scroll</span>
+      </a>
     </div>
 
-    <!-- ---------------------------------------------------------------------
-         KEY IMAGE
-         EDIT: drop your file at assets/images/hero.jpg, then delete the
-         .frame__empty block and uncomment the <img> underneath it.
-         --------------------------------------------------------------------- -->
-    <figure class="frame frame--hero">
-      <div class="frame__media">
-        <div class="frame__empty">
-          <span class="frame__empty-label">Key image</span>
-          <span class="frame__file">assets/images/hero.jpg</span>
-        </div>
-        <!-- <img src="assets/images/hero.jpg" alt="[DESCRIBE THE KEY IMAGE]" fetchpriority="high" decoding="async"> -->
-        <span class="frame__sheen" aria-hidden="true"></span>
-      </div>
-      <figcaption class="frame__cap"><span class="ph">[KEY IMAGE CAPTION]</span></figcaption>
-    </figure>
-
-    <span class="hero__ghost" aria-hidden="true"></span>
-
-    <a class="scroll-cue" href="#film">
-      <span class="scroll-cue__rail" aria-hidden="true"><span class="scroll-cue__dot"></span></span>
-      <span class="scroll-cue__text">Scroll</span>
-    </a>
   </div>
 </section>
 
@@ -227,12 +233,12 @@
           <span class="cta__btn-label">Explore the project</span>
           <span class="cta__btn-arrow" aria-hidden="true">↗</span>
         </a>
-        <p class="cta__url ph">[ADD LIVE PROJECT URL]</p>
+        <p class="cta__url ph">https://sleepiitiffy.github.io/atelier-1-phase-2/</p>
       </div>
 
       <div class="cta__requires">
         <!-- EDIT: what someone needs in front of them. Delete any chip you don't use. -->
-        <span class="chip ph">[DEVICE]</span>
+        <span class="chip ph">Computer & Phone</span>
         <span class="chip ph">[HOW MANY PEOPLE]</span>
         <span class="chip ph">[TIME]</span>
         <p class="cta__note ph">[ADD INSTRUCTIONS: WHAT SHOULD SOMEONE DO, AND WITH WHAT?]</p>

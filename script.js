@@ -30,14 +30,14 @@
      pointer, 0 barely moves. Colours are separated so they blend in screen
      mode rather than sitting on top of each other as discs. */
   const ORBS = [
-    { x: 10, y: 20, size: 44, rgb: '104, 156, 255', alpha: .30, depth: 1.0,  speed: .00021, phase: 0.0 },
-    { x: 78, y: 14, size: 34, rgb: '168, 128, 255', alpha: .26, depth: .72,  speed: .00017, phase: 1.9 },
-    { x: 88, y: 62, size: 40, rgb: '255, 118, 206', alpha: .22, depth: .55,  speed: .00014, phase: 3.4 },
-    { x: 26, y: 74, size: 50, rgb: '86, 206, 255',  alpha: .20, depth: .88,  speed: .00019, phase: 5.1 },
-    { x: 56, y: 44, size: 26, rgb: '255, 176, 140', alpha: .16, depth: .40,  speed: .00012, phase: 2.6 },
-    { x: 40, y: 6,  size: 18, rgb: '198, 220, 255', alpha: .26, depth: .30,  speed: .00026, phase: 4.2 },
-    { x: 66, y: 88, size: 22, rgb: '146, 120, 255', alpha: .20, depth: .64,  speed: .00016, phase: 0.8 },
-    { x: 4,  y: 54, size: 16, rgb: '255, 158, 214', alpha: .16, depth: .22,  speed: .00023, phase: 3.0 },
+    { x: 10, y: 20, size: 52, rgb: '104, 156, 255', alpha: .28, depth: 1.0,  speed: .00030, phase: 0.0 },
+    { x: 78, y: 14, size: 40, rgb: '168, 128, 255', alpha: .24, depth: .72,  speed: .00024, phase: 1.9 },
+    { x: 88, y: 62, size: 46, rgb: '255, 118, 206', alpha: .20, depth: .55,  speed: .00020, phase: 3.4 },
+    { x: 26, y: 74, size: 58, rgb: '86, 206, 255',  alpha: .18, depth: .88,  speed: .00027, phase: 5.1 },
+    { x: 56, y: 44, size: 30, rgb: '255, 176, 140', alpha: .15, depth: .40,  speed: .00017, phase: 2.6 },
+    { x: 40, y: 6,  size: 22, rgb: '198, 220, 255', alpha: .24, depth: .30,  speed: .00036, phase: 4.2 },
+    { x: 66, y: 88, size: 26, rgb: '146, 120, 255', alpha: .18, depth: .64,  speed: .00022, phase: 0.8 },
+    { x: 4,  y: 54, size: 20, rgb: '255, 158, 214', alpha: .15, depth: .22,  speed: .00032, phase: 3.0 },
   ];
 
   const bokeh = document.getElementById('bokeh');
@@ -53,8 +53,8 @@
         `width:${spec.size}vmax`,
         `height:${spec.size}vmax`,
         `opacity:${spec.alpha}`,
-        `background:radial-gradient(closest-side, rgba(${spec.rgb}, .95), rgba(${spec.rgb}, .38) 46%, transparent 74%)`,
-        'filter:blur(6px)',
+        `background:radial-gradient(closest-side, rgba(${spec.rgb}, .95), rgba(${spec.rgb}, .34) 42%, transparent 82%)`,
+        'filter:blur(18px)',
         'transform:translate(-50%, -50%)',
       ].join(';');
       bokeh.appendChild(el);
@@ -94,10 +94,10 @@
 
     /* Bokeh: pointer parallax + a slow independent wander each. */
     for (const { el, spec } of orbs) {
-      const driftX = Math.sin(now * spec.speed + spec.phase) * 26;
-      const driftY = Math.cos(now * spec.speed * 1.31 + spec.phase) * 22;
-      const px = (pointer.x - .5) * -70 * spec.depth;
-      const py = (pointer.y - .5) * -52 * spec.depth;
+      const driftX = Math.sin(now * spec.speed + spec.phase) * 58;
+      const driftY = Math.cos(now * spec.speed * 1.31 + spec.phase) * 48;
+      const px = (pointer.x - .5) * -170 * spec.depth;
+      const py = (pointer.y - .5) * -125 * spec.depth;
       el.style.transform =
         `translate(-50%, -50%) translate3d(${(px + driftX).toFixed(2)}px, ${(py + driftY).toFixed(2)}px, 0)`;
       el.style.opacity =
@@ -295,26 +295,152 @@
     });
   }
 
-  /* 08 — HERO PARALLAX -------------------------------------------------- */
+  /* 08 — HERO MORPH ----------------------------------------------------- */
 
+  /* On desktop the hero is taller than the screen and its inner block is
+     sticky. While the extra height scrolls past, the title shrinks from
+     screen-wide into the left column and the key image comes forward from
+     behind it. Everything is a transform, so it stays cheap.
+
+     On phones, and for anyone who asked for reduced motion, the hero is
+     simply the still layout and none of this runs. */
+
+  const hero = document.querySelector('.hero');
+  const heroSticky = document.querySelector('.hero__sticky');
+  const heroGrid = document.querySelector('.hero__grid');
+  const heroTitle = document.querySelector('.hero__title');
   const heroFrame = document.querySelector('.frame--hero');
+  const heroLede = document.querySelector('.hero__lede');
+  const heroMeta = document.querySelector('.hero__meta');
 
-  if (heroFrame && !reduced.matches) {
-    let ticking = false;
+  const morph = { on: false, s: 1, tx: 0, ty: 0, p: -1 };
+  let lastBlur = -1;
 
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        if (wide.matches) {
-          const y = clamp(window.scrollY * .055, 0, 64);
-          heroFrame.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-        } else {
-          heroFrame.style.transform = '';
-        }
-        ticking = false;
-      });
+  function heroEnabled() {
+    return Boolean(hero && heroGrid && heroTitle) && wide.matches && !reduced.matches;
+  }
+
+  /* Measure the title at its resting size, then work out the scale and the
+     offset that make its inked area span the content width, centred in the
+     viewport. Measured from a Range so the side bearings are excluded. */
+  function heroMeasure() {
+    if (!heroEnabled()) return;
+
+    heroTitle.style.transform = 'none';
+
+    const box = heroGrid.getBoundingClientRect();
+    const style = getComputedStyle(heroGrid);
+    const padL = parseFloat(style.paddingLeft) || 0;
+    const padR = parseFloat(style.paddingRight) || 0;
+    const left = box.left + padL;
+    const width = Math.max(1, box.width - padL - padR);
+
+    const title = heroTitle.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(heroTitle);
+    const ink = range.getBoundingClientRect();
+
+    if (!ink.width || !ink.height) {
+      heroTitle.style.transform = '';
+      return;
+    }
+
+    const s = width / ink.width;
+    morph.s = s;
+    morph.tx = left - title.left - (ink.left - title.left) * s;
+    const stage = heroSticky ? heroSticky.offsetHeight : window.innerHeight;
+    morph.ty = (stage - ink.height * s) / 2 - title.top - (ink.top - title.top) * s;
+    morph.p = -1; /* force the next update to reapply */
+
+    heroTitle.style.transform = '';
+  }
+
+  function heroReset() {
+    morph.on = false;
+    morph.s = 1;
+    morph.tx = 0;
+    morph.ty = 0;
+    morph.p = -1;
+    lastBlur = -1;
+    for (const el of [heroTitle, heroFrame, heroLede, heroMeta]) {
+      if (!el) continue;
+      el.style.transform = '';
+      el.style.opacity = '';
+      el.style.filter = '';
+    }
+  }
+
+  function heroUpdate() {
+    if (!hero || !heroTitle) return;
+
+    if (!heroEnabled()) {
+      if (morph.on) heroReset();
+      return;
+    }
+    if (!morph.on) {
+      morph.on = true;
+      heroMeasure();
+    }
+
+    const rect = hero.getBoundingClientRect();
+    const travel = rect.height - (heroSticky ? heroSticky.offsetHeight : window.innerHeight);
+    const p = travel > 0 ? clamp(-rect.top / travel, 0, 1) : 0;
+    if (p === morph.p) return;
+    morph.p = p;
+
+    /* Smoothstep so the start and the end both settle. */
+    const eased = p * p * (3 - 2 * p);
+    const k = 1 - eased;
+
+    const s = 1 + (morph.s - 1) * k;
+    heroTitle.style.transform =
+      `translate3d(${(morph.tx * k).toFixed(2)}px, ${(morph.ty * k).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+
+    if (heroFrame) {
+      heroFrame.style.transform =
+        `translate3d(${(-18 * k).toFixed(2)}%, ${(9 * k).toFixed(2)}%, 0) scale(${(1 - .26 * k).toFixed(4)})`;
+      heroFrame.style.opacity = (0.16 + .84 * eased).toFixed(3);
+      /* Quantise the blur so the layer is re-rastered a handful of times
+         rather than on every scroll frame. */
+      const blurPx = Math.round(18 * k / 3) * 3;
+      if (blurPx !== lastBlur) {
+        lastBlur = blurPx;
+        heroFrame.style.filter = blurPx > 0 ? `blur(${blurPx}px)` : '';
+      }
+    }
+
+    const fadeIn = (el, from, to) => {
+      if (!el) return;
+      const t = clamp((p - from) / (to - from), 0, 1);
+      el.style.opacity = t.toFixed(3);
+      el.style.transform = `translate3d(0, ${(12 * (1 - t)).toFixed(1)}px, 0)`;
+    };
+
+    fadeIn(heroLede, .70, .95);
+    fadeIn(heroMeta, .78, .98);
+  }
+
+  if (hero) {
+    /* Scroll events already arrive at most once per frame, so the morph is
+       computed straight away: no rAF queue to miss a beat. */
+    window.addEventListener('scroll', heroUpdate, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (morph.on) heroMeasure();
+      heroUpdate();
     }, { passive: true });
+
+    /* The first measure depends on the display font being ready. */
+    heroUpdate();
+    document.fonts?.ready.then(() => {
+      if (morph.on) heroMeasure();
+      heroUpdate();
+    });
+
+    reduced.addEventListener?.('change', () => {
+      if (reduced.matches) heroReset();
+      else heroUpdate();
+    });
   }
 
   /* 09 — SMOOTH ANCHORS ------------------------------------------------ */
