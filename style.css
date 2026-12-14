@@ -40,6 +40,10 @@
 
   --shell: 1240px;
   --gutter: clamp(20px, 4.6vw, 64px);
+  /* One size for every body paragraph: hero lede, film note, all three in
+     About. Change this to resize them all together. */
+  --copy-size: clamp(1.15rem, min(1.7vw, 3vh), 1.5rem);
+  --copy-leading: 1.62;
   /* set by script.js: width of the scrollbar, 0 on overlay-scrollbar systems */
   --sbw: 0px;
   --ease: cubic-bezier(.22, .68, .16, 1);
@@ -351,7 +355,8 @@ a { color: inherit; text-decoration: none; }
 .block-head__note {
   margin-top: 18px;
   color: var(--ink-soft);
-  font-size: .95rem;
+  font-size: var(--copy-size);
+  line-height: var(--copy-leading);
   max-width: 44ch;
 }
 
@@ -720,8 +725,8 @@ a { color: inherit; text-decoration: none; }
 .hero__lede {
   margin-top: clamp(20px, 3vh, 32px);
   max-width: 34ch;
-  font-size: clamp(.98rem, 1.15vw, 1.1rem);
-  line-height: 1.68;
+  font-size: var(--copy-size);
+  line-height: var(--copy-leading);
   color: var(--ink-soft);
 }
 
@@ -846,7 +851,7 @@ a { color: inherit; text-decoration: none; }
   }
   .hero__eyebrow {
     position: absolute;
-    top: clamp(96px, 14vh, 148px);
+    top: clamp(84px, 12vh, 148px);
     left: var(--edge);
     z-index: 3;
   }
@@ -854,17 +859,48 @@ a { color: inherit; text-decoration: none; }
     transform-origin: 0 0;
     will-change: transform;
   }
+  /* Head and frame share one row: they are allowed to overlap, and the head
+     stays on top (z-index: 2 above). Without the explicit rows the frame would
+     push the head into a second row. */
+  .hero__head { grid-row: 1; }
   .frame--hero {
+    grid-row: 1;                 /* beside the head, never pushed below it */
+    grid-column: 7 / -1;
     transform-origin: 50% 50%;
     will-change: transform, opacity;
     backface-visibility: hidden;
     /* The key image steps out of the text column towards the right edge of the
        screen, but stops short of it: --hero-air is the breathing room on the
-       right. Raise it to pull the image further left, lower it to push it out. */
+       right. Raise it to pull the image further left (and narrower), lower it
+       to push it back out. */
     --hero-air: clamp(28px, 6vw, 200px);
     margin-right: calc(-1 * (max((100vw - var(--sbw) - var(--shell)) / 2, 0px) + var(--gutter) - var(--hero-air)));
-    max-width: 112svh;
+    max-width: 100svh;
   }
+  /* On wide windows the frame starts earlier and runs back under the right end
+     of the title, so it reads bigger and the composition sits more centred.
+     The head stays above it, and this soft fade keeps the words readable. */
+  .frame--hero .frame__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      rgba(6, 5, 11, .72),
+      rgba(6, 5, 11, .46) 12%,
+      rgba(6, 5, 11, .18) 24%,
+      transparent 38%);
+  }
+}
+
+@media (min-width: 1041px) {
+  /* Above the six/six layout (see max-width: 1040px below) the key image can
+     start one column earlier, under the title's right end. */
+  .frame--hero { grid-column: 6 / -1; }
+}
+@media (min-width: 1200px) {
+  .frame--hero { grid-column: 5 / -1; }
 }
 
 /* Anyone who asked for less motion gets the plain hero: no tall stage, no
@@ -1051,13 +1087,8 @@ a { color: inherit; text-decoration: none; }
 .about__body { display: grid; gap: clamp(20px, 2.6vw, 32px); }
 .about__p {
   max-width: 60ch;
-  font-size: clamp(1.02rem, 1.35vw, 1.22rem);
-  line-height: 1.78;
-  color: var(--ink-soft);
-}
-.about__p:first-child {
-  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
-  line-height: 1.62;
+  font-size: var(--copy-size);
+  line-height: var(--copy-leading);
   color: rgba(243, 241, 255, .88);
 }
 

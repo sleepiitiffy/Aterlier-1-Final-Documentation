@@ -7,7 +7,9 @@ Two jobs in this repo now:
 - **The documentation website** — repo root: `index.html`, `style.css`, `script.js`, `assets/`.
   This is what GitHub Pages serves at `https://YOUR-USERNAME.github.io/Aterlier-1-Final-Documentation/`.
 - **The p5 sketch** — moved to `sketch/index.html` + `sketch/sketch.js` (still the blank template).
-  It is now at `/sketch/`, and the "Explore the project" button points there by default.
+  The live build is elsewhere: the "Explore the project" button (and the URL line under it)
+  point at `https://sleepiitiffy.github.io/atelier-1-phase-2/` and open in a new tab. `sketch/`
+  is now only a local copy of the host page, not the link target.
 
 `plan.md` still describes a sketch that lived at the root, so its file references are now one
 folder out of date. `AGENTS.md` still says "change only sketch.js" — that was true before this
@@ -50,26 +52,49 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
   overlapping text, navigation pill fits at every width, scroll cue sits clear of the meta line.
 - Hero morph measured at 861, 1038, 1280, 1440, 1920 and 2816 px wide. At the top the
   title's inked area lands exactly on the content edges (e.g. 157→1269 at 1440) and is
-  centred vertically; at the end it is back on the left column with a 20–36 px gap to the
-  frame. The frame steps out of the text column and stops 36–118 px short of the right
-  edge (`--hero-air`), so its right glass edge is always visible; it stays 228–507 px
-  clear of the bottom of the screen, and the page cannot be scrolled sideways
-  (`scrollWidth` equals `clientWidth`). No overlap with the title or the lede at any of
-  those widths.
+  centred vertically; at the end it is back on the left column with a 24–36 px gap to the
+  frame. The frame starts before the text column ends on wide screens (under the title's
+  right end from 1041 px, one column further from 1200 px; the title stays on top) and
+  stops 67–339 px short of the right edge, so its right glass edge is always well clear of
+  the screen; it stays clear of the bottom of the screen, and the page cannot be scrolled
+  sideways (`scrollWidth` equals `clientWidth`). The lede's box keeps a 13–148 px gap to
+  the frame and sits above it, so no text is ever hidden.
 - The morph only runs at 861px and up with motion allowed. Under 861 the hero is the plain
   stacked layout and `script.js` writes no inline styles; with `prefers-reduced-motion: reduce`
   the tall stage collapses back to one screen and the morph is skipped.
-- Video placeholder: empty `data-embed` shows the "add your URL" notice; a filled one creates
-  the iframe with autoplay, fullscreen and title.
+- Video: the glass frame hosts a real film now. `demo.mp4` (3388 × 1272, 34 s, 49 MB) is
+  behind `preload="none"`, so nothing downloads until the play button is pressed; the button
+  then reveals it with the browser's own controls. The frame's `aspect-ratio` matches the film
+  (3388 / 1272), so it plays uncropped on a phone and on a desktop. A filled `data-embed` still
+  takes priority and swaps in a YouTube/Vimeo iframe; with scripts off the film is shown with
+  controls and no poster.
 - Key image: `assets/images/keyimage.jpg` loads (4000 × 1848, 332 KB), fades in via
-  `is-loaded`, no layout shift, no console errors. On desktop the frame is landscape (3:2)
-  instead of portrait (4:5) and reaches past the text column, so it is wider than the
-  column it sits in: 635 × 434 at 1440, 854 × 580 at 1920, 1264 × 853 at 2816 × 1250.
-  That shows 69.3% of the photo's width instead of 37%, and the crop window runs from
-  15% to 85%, which keeps the bright mass. `--hero-focus` on `.frame--hero` still moves
-  the window, `--hero-air` sets the gap to the right edge (clamp(24px, 4.2vw, 120px)),
-  and a `max-width: 112svh` guard stops the frame from outgrowing short windows (at
-  1920 × 800 it stops at 896 px). Under 861 the frame is still 4:5 and full width.
+  `is-loaded`, no layout shift, no console errors. The frame is landscape (3:2) at every
+  width, and on a desktop it starts early enough to run back under the right end of the
+  title: 361 × 248 at 861, 438 × 300 at 1040, 518 × 353 at 1041, 690 × 470 at 1200,
+  800 × 544 at 1440, 1011 × 684 at 1920, 1250 × 844 at 2816 × 1250 (capped by
+  `max-width: 100svh`). That shows 69.3% of the photo's width instead of the 37% the old
+  portrait frame did, and the crop window runs from 15% to 85%, which keeps the bright
+  mass. The frame sits at `z-index: 1`, so the title and lede stay above it, and a
+  left-edge gradient on `.frame--hero .frame__media::after` fades the glass into the page
+  so the words keep their contrast. Head and frame are both pinned to `grid-row: 1` on a
+  desktop — without that the wider frame pushes the head into a second row, which drops the
+  whole text block (and the meta line) below the image. `--hero-focus` still moves the crop
+  window and `--hero-air` sets the gap to the right edge. Under 861 the frame is 3:2 at full
+  content width (317 × 211 inside a 335 px phone, 693 × 462 at 800 px), caption underneath.
+  That is the layout the review pane shows at 800 px — the big side-by-side hero only appears
+  once the window is 861 px or wider.
+- Body copy is one size everywhere: `--copy-size` in `:root` feeds the hero lede, the
+  film note under "The project, moving", and all three About paragraphs. The old
+  `.about__p:first-child` special case is gone, so p2/p3 now match p1 exactly. Line-height
+  is 1.62 for all five. Measured equal at 390, 800, 861, 1000, 1200, 1440, 1536, 1920 and
+  2816 px: 18.4 px under 1000, 20.4 px at 1200, 24 px at 1440 and up. The clamp also has
+  a `3vh` cap so short wide windows (e.g. 1440 × 700 → 21 px) keep the title clear of
+  the eyebrow; its top moved to `clamp(84px, 12vh, 148px)` for the same reason.
+- Scroll cue vs hero meta: 46–123 px of clear space at 861–2816 px wide and 600–1250 px
+  tall, at the top of the hero and at the end of the morph; the meta is deliberately
+  hidden under 400 px. (Before the grid-row fix the head fell into a second row and the
+  meta line ended up down among the scroll cue.)
 - Images now also show with JavaScript off (added to the `<noscript>` block).
 - The `index.html` hero block was found reverted to the placeholder version (image
   commented out, `.frame__empty` back) after an editor save; the `<img>` and the no-JS
@@ -81,10 +106,11 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
 ## What is next
 
 1. Look at it on a laptop, then on a phone (`npm run phone`, or GitHub Pages after a push).
-   Things to judge: how far the background drifts, whether it is soft enough now, and whether
-   the opening title is as wide as you want it (it stops at the text column, not the screen
-   edge — say the word and it can bleed to the very edges). The hero morph is desktop-only;
-   on a phone the page opens on the plain layout.
+   Things to judge: whether the key image now sits far enough left on a desktop-sized window
+   (`--hero-air` is the one number to change), whether the 3:2 frame on a phone keeps enough of
+   the photo, and whether the opening title is as wide as you want it (it stops at the text
+   column, not the screen edge — say the word and it can bleed to the very edges). The hero
+   morph is desktop-only; on a phone the page opens on the plain layout.
 2. Pass 2: the Development timeline (three stages, scroll-filling spine) and the Technical
    section (click-to-enlarge diagram in a `<dialog>` lightbox, code button, tools chips).
 3. Fill in placeholders. Start with `assets/images/` — see the README in that folder.
@@ -95,9 +121,9 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
 |---|---|
 | Title, meta description | top of `index.html` |
 | Key image | `assets/images/keyimage.jpg` — in place; add `alt` text and check the crop |
-| Film | `data-embed` on `.video` in `index.html` |
+| Film | `assets/videos/demo.mp4` — in place; 49 MB, worth a smaller web cut |
 | Three description paragraphs | `#about` |
-| Live project URL | `href` on `.cta__btn` |
+| Live project URL | `href` on `.cta__btn` — done, points at the phase-2 Pages build |
 | Device chips, instructions | `.cta__requires` |
 | Four stills | `assets/images/still-0N.jpg`, `.gallery` |
 | Course, year, credits | footer |

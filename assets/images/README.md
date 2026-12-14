@@ -14,14 +14,15 @@ Still wanted, for the four gallery slots:
 JPG or WebP, around 1600–2000 px on the long side. Keep each file under
 about 500 KB so the page stays quick on a phone.
 
-The key image sits in a wide landscape frame (3:2) on a desktop; it steps
-out of the text column towards the right edge of the screen but stops short
-of it. About 70% of its width is visible, so set --hero-focus on
-.frame--hero in style.css to choose which part stays in view — e.g.
-30% 50% keeps more of the left, 50% 20% keeps more of the top. --hero-air on
-the same rule is the space between the frame and the right edge: raise it to
-pull the image further left, lower it to push it out. On a phone and a
-tablet the frame is the same 3:2 shape at full width.
+The key image sits in a wide landscape frame (3:2). On a desktop it starts before
+the title's column ends, so its left edge runs under the right end of the title and
+fades into the page there, and it stops short of the right edge of the screen. About
+70% of its width is visible, so set --hero-focus on .frame--hero in style.css to
+choose which part stays in view — e.g. 30% 50% keeps more of the left, 50% 20% keeps
+more of the top. --hero-air on the same rule is the space between the frame and the
+right edge: raise it to pull the image further left and make it narrower, lower it to
+push it back out. On a phone and a tablet the frame is the same 3:2 shape at full
+width, with the caption underneath.
 
 To swap any other image in: drop the file here with the name above, open
 index.html, find the frame with that name, delete the
