@@ -3,6 +3,7 @@ Your images go here.
 In use:
 
   keyimage.jpg   key image, 4000 × 1848
+  diagram.jpg    system diagram, 1920 × 1080
 
 Still wanted, for the four gallery slots:
 

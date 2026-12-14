@@ -309,8 +309,7 @@
 
       const thumb = zoomTrigger.querySelector('.tech__media img');
       const src = thumb && (thumb.currentSrc || thumb.getAttribute('src'));
-      const broken = Boolean(thumb && thumb.complete && thumb.naturalWidth === 0);
-      const hasImage = Boolean(src) && !broken;
+      const hasImage = Boolean(src);
 
       lightbox.classList.toggle('has-image', hasImage);
 

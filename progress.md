@@ -55,22 +55,21 @@ Done:
   `1fr` (378 px image, 556 px panel at 1440) and the two are centred against each other.
   Below 1041 px they stack, both capped at 420 px and centred, image first.
 - Section 03 / Technical: four pieces in the order asked — system diagram, "How it works",
-  "Source code", optional "Tools & methods". The diagram is one big click target (`.tech__zoom`
-  is an `<a>` to the file, so it still works with scripts off) inside a thin glass edge with
-  rounded corners and an "Enlarge" tag that appears on hover (always visible on touch). It is
-  full content width: 1112 × 696 at 1440, 930 × 582 at 1041, 767 × 480 at 861, 711 × 445 at 800,
-  548 × 343 at 620, 335 × 210 at 390 — a 16:10 placeholder window until `diagram.png` goes in.
-  Replace `.tech__empty` with the commented `<img>` and the frame takes the file's own shape;
-  it never crops or stretches, and no CSS needs editing. Clicking opens the same file in a
+  "Source code", optional "Tools & methods". The diagram (`assets/images/diagram.jpg`,
+  1920 × 1080) is one big click target (`.tech__zoom` is an `<a>` to the file, so it still works
+  with scripts off) inside a thin glass edge with rounded corners and an "Enlarge" tag that
+  appears on hover (always visible on touch). It is full content width and keeps the file's
+  shape — 1112 × 624 at 1440, 930 × 522 at 1041, 711 × 399 at 800, 335 × 187 at 390 — so nothing
+  crops or stretches and a replacement file needs no CSS. Clicking opens the same file in a
   `<dialog>` lightbox: dark blurred backdrop, glass surround, ✕ button, closes on backdrop click
-  or Escape, focus goes back to the diagram. On phones with a real image the enlarged diagram
-  is rendered at 200% of the screen width inside a pannable 88vw window, so a wide, text-heavy
-  diagram can actually be read. "How it works" is a small mono heading plus one paragraph at
-  `--copy-size` (your text is already in; it is no longer a placeholder). "Source code" is a
-  glass pill with a GitHub mark, the label "View source code", a moving arrow, and a placeholder
-  URL (`https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`) opening in a new tab. "Tools &
-  methods" is a ruled-off optional block with a bracketed placeholder, and an HTML comment
-  shows how to turn it into `.chip`s instead.
+  or Escape, focus goes back to the diagram. On a desktop the enlarged diagram runs to 1312 px
+  wide at 1440; on a phone it is rendered at 200% of the screen width inside a pannable 88vw
+  window, so a wide, text-heavy diagram can actually be read. "How it works" is a small mono
+  heading plus one paragraph at `--copy-size` (your text is already in; it is no longer a
+  placeholder). "Source code" is a glass pill with a GitHub mark, the label "View source code",
+  a moving arrow, and a placeholder URL (`https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`)
+  opening in a new tab. "Tools & methods" is a ruled-off optional block with a bracketed
+  placeholder, and an HTML comment shows how to turn it into `.chip`s instead.
 - Footer, skip link, focus rings, reduced-motion handling, no-JS fallback.
 
 Not built yet: nothing. All three sections, the footer and the placeholders are in place.
@@ -159,14 +158,17 @@ Not built yet: nothing. All three sections, the footer and the placeholders are 
   stays clipped by the rounded window and never reaches the caption underneath.
 - Technical section measured at 390, 620, 800, 861, 1041, 1200, 1440, 1920 px. The four blocks
   are always in order (diagram → how it works → source code → tools), the diagram is the full
-  content width with a 1.598–1.600 ratio, the button stays 255 × 58 inside the shell, there is
-  no horizontal overflow and no console error at any width. Air between blocks: 78 / 92 px at
-  1440, 57 / 66 at 1041, 44 / 50 at 800, 38 / 46 at 390.
-- Lightbox exercised by script at 390, 800 and 1440 px: with no image it opens the 16:10
-  placeholder note; with a stand-in image it copies `src`/`alt` from the frame, shows the image
-  at 474 × 748 inside a 504 × 778 box at 1440, and at 390 renders it 772 px wide in a 340 px
-  scrollable window. ✕, backdrop click and Escape all close it, clear `has-image`, reset the
-  scroll position and return focus to the diagram. No page overflow while open.
+  content width and reports its true 1920 × 1080 size, rendering at the file's own 1.778 ratio
+  (1112 × 624 at 1440, 930 × 522 at 1041, 711 × 399 at 800, 335 × 187 at 390) with no crop, the
+  button stays 255 × 58 inside the shell, there is no horizontal overflow and no console error
+  at any width. Air between blocks: 78 / 92 px at 1440, 56 / 66 at 1041, 43 / 50 at 800,
+  38 / 46 at 390. The image fades in through the same `is-loaded` hook as the other frames.
+- Lightbox exercised by script at 390, 800, 1041, 1440 and 1920 px with the real diagram: it
+  copies `src`/`alt` from the frame and opens 1341 × 767 inside the 1440 × 900 window
+  (1312 × 738 image), 971 × 556 at 1041, 1515 × 865 at 1920 — always fully inside the viewport.
+  At 390 the image is 772 px wide in a 340 px scrollable window, so it can be panned. ✕,
+  backdrop click and Escape all close it, clear `has-image`, reset the scroll position and
+  return focus to the diagram. No page overflow while open.
 - Reveal: the diagram's `.reveal` gets `is-in` as the section scrolls in, and the nav marks
   "Technical" as current. (Transitions cannot be watched in this session — see the caveat below.)
 - Images now also show with JavaScript off (added to the `<noscript>` block).
@@ -191,12 +193,12 @@ Not built yet: nothing. All three sections, the footer and the placeholders are 
    whether the tall phone screenshots sit well beside the text. The images are in place and
    uncropped — add the `alt` text and the three captions when you get to them. On a phone the
    screenshots are capped at 420 px and centred above their panels.
-3. Look at Section 03 / Technical on a laptop and a phone: the size of the diagram window, the
-   "Enlarge" tag on hover, and the lightbox itself (the placeholder opens a dashed note until
-   `diagram.png` is in; with the file in, the lightbox shows the real diagram and on a phone it
-   opens enlarged and can be panned). The page behind the lightbox is not scroll-locked on
-   purpose, to avoid a 10 px jump when the scrollbar disappears — say if you would rather it
-   were frozen. Then drop in `assets/images/diagram.png`, the repository URL and the tools list.
+3. Look at Section 03 / Technical on a laptop and a phone: the diagram is in place (1920 × 1080,
+   uncropped) — judge its size on a phone, where it sits 335 px wide until you tap it, the
+   "Enlarge" tag, and the lightbox (on a phone the diagram opens at 2× and pans). The page
+   behind the lightbox is not scroll-locked on purpose, to avoid a 10 px jump when the
+   scrollbar disappears — say if you would rather it were frozen. Still to fill: the diagram's
+   `alt` text, the repository URL and the tools list.
 4. Fill in placeholders. Start with `assets/images/` — see the README in that folder.
 
 ## Replace-your-content checklist
@@ -211,7 +213,7 @@ Not built yet: nothing. All three sections, the footer and the placeholders are 
 | Device chips, instructions | `.cta__requires` |
 | Four stills | `assets/images/still1.png`–`still4.png`, `.gallery` — in place; add `alt` text |
 | Three development images | `assets/images/phase1.png` … `phase3.png` — in place; add `alt` text |
-| System diagram | `assets/images/diagram.png` — not there yet; the frame prints the name |
+| System diagram | `assets/images/diagram.jpg` — in place (1920 × 1080); add `alt` text |
 | How it works | the paragraph under `.tech__how` — your text is in |
 | Repository URL | `href` on `.tech__btn` — placeholder `YOUR-USERNAME/YOUR-REPOSITORY` |
 | Tools and methods | the `.ph` under `.tech__tools` |
