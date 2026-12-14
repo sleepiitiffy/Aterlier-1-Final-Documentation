@@ -37,7 +37,7 @@
   4.  DESCRIPTION      three <p class="ph"> inside #about
   5.  TRY THE PROJECT  href on .cta__btn, the device chips, the instructions
   6.  STILLS           four <figure class="frame"> inside .gallery
-  7.  DEVELOPMENT      three stages: images, descriptions, observations, changes
+  7.  DEVELOPMENT      three stages — add alt text to phase1–3.png, fill the captions
   8.  TECHNICAL        built in pass 2
 
   ---------------------------------------------------------------------------
@@ -321,16 +321,16 @@
         <span>Development</span>
       </p>
       <h2 class="h2" id="dev-title">Three <em>stages</em></h2>
-      <p class="dev__intro ph">
-        [ONE OR TWO SENTENCES: HOW THE IDEA MOVED FROM THE FIRST VERSION TO THE
-        SECOND PHASE 2 PLAYTEST]
+      <p class="dev__intro">
+        The project started as a single digital creature that changed through touch interactions, then developed into a shared experience where multiple people could interact with their own creatures across different devices. Through playtesting, I improved the interactions, clarified the host and player roles, and explored how individual creatures could contribute to one larger creature.
       </p>
     </header>
 
     <!-- EDIT: three stages, oldest first. Each one has:
-           - an image slot: assets/images/dev-01.jpg … dev-03.jpg
-             (swap the empty panel for the commented <img>, then set the ratio
-             on .stage__frame .frame__media in style.css to the file's shape)
+           - an image: assets/images/phase1.png (432 × 841), phase2.png
+             (806 × 1272), phase3.png (894 × 1350). Each frame's aspect-ratio
+             lives with its .stage--N rule in style.css; if you swap a file,
+             update the width/height here and that ratio.
            - a short description
            - testing observations
            - what changed afterwards
@@ -345,14 +345,10 @@
         <div class="stage__inner">
           <figure class="frame stage__frame reveal">
             <div class="frame__media">
-              <div class="frame__empty">
-                <span class="frame__empty-label">Stage 01 image</span>
-                <span class="frame__file">assets/images/dev-01.jpg</span>
-              </div>
-              <!-- <img src="assets/images/dev-01.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+              <img src="assets/images/phase1.png" width="432" height="841" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async">
               <span class="frame__sheen" aria-hidden="true"></span>
             </div>
-            <figcaption class="frame__cap"><span class="ph">[CAPTION: WHAT THIS IMAGE SHOWS]</span></figcaption>
+            <figcaption class="frame__cap"><span class=>phase 1 creature on participant screen</span></figcaption>
           </figure>
 
           <div class="stage__body reveal" style="--i:1">
@@ -363,11 +359,11 @@
             <dl class="stage__notes">
               <div class="stage__note">
                 <dt>Testing observations</dt>
-                <dd class=>Many people naturally tried tilting and shaking their phones, showing me that they wanted more ways to interact with the creature.</dd>
+                <dd>Many people naturally tried tilting and shaking their phones, showing me that they wanted more ways to interact with the creature.</dd>
               </div>
               <div class="stage__note">
                 <dt>Ideas moving forward</dt>
-                <dd class=>I wanted to add more interactions, improve the creature's movements, and explore connecting multiple creatures across different devices.</dd>
+                <dd>I wanted to add more interactions, improve the creature's movements, and explore connecting multiple creatures across different devices.</dd>
               </div>
             </dl>
           </div>
@@ -382,14 +378,10 @@
         <div class="stage__inner">
           <figure class="frame stage__frame reveal">
             <div class="frame__media">
-              <div class="frame__empty">
-                <span class="frame__empty-label">Stage 02 image</span>
-                <span class="frame__file">assets/images/dev-02.jpg</span>
-              </div>
-              <!-- <img src="assets/images/dev-02.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+              <img src="assets/images/phase2.png" width="806" height="1272" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async">
               <span class="frame__sheen" aria-hidden="true"></span>
             </div>
-            <figcaption class="frame__cap"><span class="ph">[CAPTION: WHAT THIS IMAGE SHOWS]</span></figcaption>
+            <figcaption class="frame__cap"><span class=>phase 2 creature on participant screen</span></figcaption>
           </figure>
 
           <div class="stage__body reveal" style="--i:1">
@@ -400,11 +392,11 @@
             <dl class="stage__notes">
               <div class="stage__note">
                 <dt>Testing observations</dt>
-                <dd class=>Participants described the creatures as living cells or bacteria and enjoyed seeing how their interactions affected the larger creature. However, there was some confusion about which device acted as the host.</dd>
+                <dd>Participants described the creatures as living cells or bacteria and enjoyed seeing how their interactions affected the larger creature. However, there was some confusion about which device acted as the host.</dd>
               </div>
               <div class="stage__note">
                 <dt>Changes after testing</dt>
-                <dd class=>I wanted to make the host and player roles clearer and improve the setup so users could understand how to join and interact.</dd>
+                <dd>I wanted to make the host and player roles clearer and improve the setup so users could understand how to join and interact.</dd>
               </div>
             </dl>
           </div>
@@ -419,14 +411,10 @@
         <div class="stage__inner">
           <figure class="frame stage__frame reveal">
             <div class="frame__media">
-              <div class="frame__empty">
-                <span class="frame__empty-label">Stage 03 image</span>
-                <span class="frame__file">assets/images/dev-03.jpg</span>
-              </div>
-              <!-- <img src="assets/images/dev-03.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+              <img src="assets/images/phase3.png" width="894" height="1350" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async">
               <span class="frame__sheen" aria-hidden="true"></span>
             </div>
-            <figcaption class="frame__cap"><span class="ph">[CAPTION: WHAT THIS IMAGE SHOWS]</span></figcaption>
+            <figcaption class="frame__cap"><span class=>updated host screen</span></figcaption>
           </figure>
 
           <div class="stage__body reveal" style="--i:1">
@@ -437,11 +425,11 @@
             <dl class="stage__notes">
               <div class="stage__note">
                 <dt>Testing observations</dt>
-                <dd class=>Participants found the experience fun and enjoyable. They especially liked the phone tilting interactions and how the creature responded to their movements. Some suggested adding sound, more colour variations, and stronger dragging effects.</dd>
+                <dd>Participants found the experience fun and enjoyable. They especially liked the phone tilting interactions and how the creature responded to their movements. Some suggested adding sound, more colour variations, and stronger dragging effects.</dd>
               </div>
               <div class="stage__note">
                 <dt>Changes after testing</dt>
-                <dd class=>I wanted to improve the dragging effects, add more colour variations, and explore sound interactions. I also decided to keep the creature within its current boundaries to leave room for a future physical sculpture.</dd>
+                <dd>I wanted to improve the dragging effects, add more colour variations, and explore sound interactions. I also decided to keep the creature within its current boundaries to leave room for a future physical sculpture.</dd>
               </div>
             </dl>
           </div>

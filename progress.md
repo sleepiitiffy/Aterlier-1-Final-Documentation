@@ -48,8 +48,12 @@ Done:
   On wide screens the image window stretches to the panel's height so nothing hangs; below
   1041 px the two stack, image first, at 4:3. Stage text uses the shared `--copy-size` /
   1.62. All descriptions, observations, changes, the intro and the three captions are
-  `[BRACKETED]` `class="ph"` placeholders; the image slots print `assets/images/dev-01.jpg` …
-  `dev-03.jpg` with a commented `<img>` above each empty panel, ready to swap in.
+  `[BRACKETED]` `class="ph"` placeholders (the stage copy itself is now written). The three
+  images are in place — `assets/images/phase1.png` (432 × 841), `phase2.png` (806 × 1272),
+  `phase3.png` (894 × 1350) — and each `.stage--N` sets its frame's `aspect-ratio` to that
+  file's exact shape, so nothing is cropped. The photo column is `.72fr` against the panel's
+  `1fr` (378 px image, 556 px panel at 1440) and the two are centred against each other.
+  Below 1041 px they stack, both capped at 420 px and centred, image first.
 - Footer, skip link, focus rings, reduced-motion handling, no-JS fallback.
 
 Not built yet (pass 2): Section 03 / Technical. It is the last stub at the bottom of
@@ -123,19 +127,20 @@ Not built yet (pass 2): Section 03 / Technical. It is the last stub at the botto
   at 861–2816 px. The small `margin-top` offsets (clamp 18–50 px on 02, 14–40 px on 04)
   keep the top edges staggered instead of a plain grid. Phones stay a single column with
   the 78% / 86% sideways offsets.
-- Development timeline measured at 390, 800, 1041, 1200, 1440 and 1920 px. From 1041 px up the
-  frame and its panel are exactly the same height (449 / 439 at 1041, 526 / 532 at 1440,
-  515 / 574 at 1920), because the frame stretches to the row; the image window inside is
-  431 × 390, 504 × 480 and 493 × 522. Panel widths are 368 / 431 / 423, the 46 px gap between
-  image and panel is clear, and the panel never leaves the shell (0 px horizontal overflow at
-  all six sizes). The number chips sit on the rail centre (rail 78 / 56 / 40 px wide, chip 32 px
-  on phones) and each spine segment lines up with the chip below it. Below 1041 px each stage
-  stacks — 661 × 530 image over a 661 × 338 panel at 800, 285 × 247 over 285 × 440 at 390.
-  Section height: 2340 px at 1440, 3258 at 800, 2689 at 390.
+- Development timeline with the real screenshots measured at 390, 620, 800, 861, 1040, 1041,
+  1200, 1440, 1920 px. The three images load (`is-loaded`), report their true sizes
+  (432 × 841 / 806 × 1272 / 894 × 1350) and keep their shape: 378 × 737 / 597 / 571 at 1440,
+  374 × 728 / 590 / 565 at 1200, 324 × 630 / 511 / 489 at 1041, so `object-fit` crops nothing.
+  Panels are 556 px wide at 1440 and 476 at 1041, and the pair is centred: frame and panel share
+  a centre line at every size. Stage 1 nearly matches (789 vs 726 px tall); stages 2 and 3 have
+  a taller panel (804 and 960 px at 1440), so their images sit centred with 77 / 168 px above
+  and below — deliberate air, not a hole, and no text is cut. Below 1041 px both the image and
+  the panel cap at 420 px and centre: 420 × 834 over 420 × 576 at 800, 285 × 572 over 285 × 678
+  at 390. No horizontal overflow at any of the nine widths. Section height: 3413 px at 1440,
+  2980 at 1200, 4948 at 800, 4905 at 390.
 - The reveal adds `is-in` to both the frame and the panel as each stage comes into view; the
   image zoom is applied to the picture inside `.frame__media` (not to the media itself), so it
-  stays clipped by the rounded window — the empty panel measured 679 × 510 inside a 647 × 485
-  window at 800 px — and never reaches the caption underneath.
+  stays clipped by the rounded window and never reaches the caption underneath.
 - Images now also show with JavaScript off (added to the `<noscript>` block).
 - The `index.html` hero block was found reverted to the placeholder version (image
   commented out, `.frame__empty` back) after an editor save; the `<img>` and the no-JS
@@ -155,9 +160,9 @@ Not built yet (pass 2): Section 03 / Technical. It is the last stub at the botto
    morph is desktop-only; on a phone the page opens on the plain layout.
 2. Look at Section 02 / Development on a laptop and a phone: whether the spine and the three
    numbered chips read clearly, whether the alternating image/panel rhythm looks right, and
-   whether the frosted panels are dark enough beside the (still empty) image windows. The three
-   image slots are 4:3 placeholders — swapping in a real screenshot means setting
-   `.stage__frame .frame__media` to that file's shape.
+   whether the tall phone screenshots sit well beside the text. The images are in place and
+   uncropped — add the `alt` text and the three captions when you get to them. On a phone the
+   screenshots are capped at 420 px and centred above their panels.
 3. Pass 2: the Technical section (click-to-enlarge diagram in a `<dialog>` lightbox, code
    button, tools chips).
 4. Fill in placeholders. Start with `assets/images/` — see the README in that folder.
@@ -173,6 +178,6 @@ Not built yet (pass 2): Section 03 / Technical. It is the last stub at the botto
 | Live project URL | `href` on `.cta__btn` — done, points at the phase-2 Pages build |
 | Device chips, instructions | `.cta__requires` |
 | Four stills | `assets/images/still1.png`–`still4.png`, `.gallery` — in place; add `alt` text |
-| Three development images | `assets/images/dev-01.jpg` … `dev-03.jpg` in `.dev__stages` — placeholders; set each frame's `aspect-ratio` to the file |
+| Three development images | `assets/images/phase1.png` … `phase3.png` — in place; add `alt` text |
 | Stage descriptions, observations, changes | `.stage__body` text in `#development` |
 | Course, year, credits | footer |
