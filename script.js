@@ -241,7 +241,7 @@
 
   /* Run this again if you add <img> tags after the page loads. */
   function watchImages(scope = document) {
-    for (const img of scope.querySelectorAll('.frame__media img')) {
+    for (const img of scope.querySelectorAll('.frame__media img, .tech__media img')) {
       if (img.classList.contains('is-loaded')) continue;
       if (img.complete && img.naturalWidth > 0) img.classList.add('is-loaded');
       else img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
@@ -294,7 +294,72 @@
     });
   }
 
-  /* 07 — MAGNETIC BUTTON ------------------------------------------------ */
+  /* 07 — SYSTEM DIAGRAM LIGHTBOX ---------------------------------------- */
+
+  const zoomTrigger = document.querySelector('[data-zoom]');
+  const lightbox = document.getElementById('diagram-lightbox');
+
+  if (zoomTrigger && lightbox) {
+    const lightboxImg = lightbox.querySelector('.lightbox__img');
+    const lightboxEmpty = lightbox.querySelector('.lightbox__empty');
+    const lightboxClose = lightbox.querySelector('[data-close]');
+
+    zoomTrigger.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      const thumb = zoomTrigger.querySelector('.tech__media img');
+      const src = thumb && (thumb.currentSrc || thumb.getAttribute('src'));
+      const broken = Boolean(thumb && thumb.complete && thumb.naturalWidth === 0);
+      const hasImage = Boolean(src) && !broken;
+
+      lightbox.classList.toggle('has-image', hasImage);
+
+      if (hasImage) {
+        lightboxImg.src = src;
+        lightboxImg.alt = thumb.alt || '';
+        lightboxImg.hidden = false;
+        lightboxEmpty.hidden = true;
+      } else {
+        lightboxImg.removeAttribute('src');
+        lightboxImg.hidden = true;
+        lightboxEmpty.hidden = false;
+      }
+
+      if (typeof lightbox.showModal === 'function') lightbox.showModal();
+      else lightbox.setAttribute('open', '');
+
+      lightboxClose?.focus();
+    });
+
+    /* Closing by button, backdrop or Escape all go through here, so the
+       enlarged state and the scroll position are reset every time. */
+    function closeLightbox() {
+      lightbox.classList.remove('has-image');
+      const media = lightbox.querySelector('.lightbox__media');
+      media.scrollLeft = 0;
+      media.scrollTop = 0;
+
+      if (typeof lightbox.close === 'function') lightbox.close();
+      else lightbox.removeAttribute('open');
+
+      zoomTrigger.focus();
+    }
+
+    lightboxClose?.addEventListener('click', closeLightbox);
+
+    /* A click on the dark area outside the box lands on the dialog itself. */
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    /* Escape: take over the browser's cancel so the reset always runs. */
+    lightbox.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeLightbox();
+    });
+  }
+
+  /* 08 — MAGNETIC BUTTON ------------------------------------------------ */
 
   const magnetic = document.querySelector('.cta__btn');
 
@@ -315,7 +380,7 @@
     });
   }
 
-  /* 08 — HERO MORPH ----------------------------------------------------- */
+  /* 09 — HERO MORPH ----------------------------------------------------- */
 
   /* On desktop the hero is taller than the screen and its inner block is
      sticky. While the extra height scrolls past, the title shrinks from
@@ -463,7 +528,7 @@
     });
   }
 
-  /* 09 — SMOOTH ANCHORS ------------------------------------------------ */
+  /* 10 — SMOOTH ANCHORS ------------------------------------------------ */
 
   /* Some browsers ignore scroll-padding for in-page links; this keeps the
      fixed navigation from covering the section heading. */

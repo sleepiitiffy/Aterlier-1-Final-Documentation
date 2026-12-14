@@ -25,8 +25,8 @@
   TRACES OF LIGHT — documentation site
   ============================================================================
 
-  Sections 01 and 02 are built: the atmosphere, the navigation, the Overview
-  and the Development timeline. Technical is the remaining stub.
+  Sections 01–03 are built: the atmosphere, the navigation, the Overview, the
+  Development timeline and the Technical section.
 
   ---------------------------------------------------------------------------
   WHAT TO REPLACE (search for "EDIT:" to jump to each one)
@@ -38,7 +38,7 @@
   5.  TRY THE PROJECT  href on .cta__btn, the device chips, the instructions
   6.  STILLS           four <figure class="frame"> inside .gallery
   7.  DEVELOPMENT      three stages — add alt text to phase1–3.png, fill the captions
-  8.  TECHNICAL        built in pass 2
+  8.  TECHNICAL        diagram file, the explanation, the repository URL, tools
 
   ---------------------------------------------------------------------------
   HOW PLACEHOLDERS WORK
@@ -441,19 +441,74 @@
 </section>
 
 <!-- ==========================================================================
-     SECTION 03 — TECHNICAL  (pass 2)
+     SECTION 03 — TECHNICAL
      ========================================================================== -->
-<section class="section pending" id="technical" data-section="technical" aria-labelledby="tech-title">
+<section class="section tech" id="technical" data-section="technical" aria-labelledby="tech-title">
   <div class="shell">
-    <p class="eyebrow">
-      <span class="eyebrow__num">03</span>
-      <span class="eyebrow__rule" aria-hidden="true"></span>
-      <span>Technical</span>
-    </p>
-    <h2 class="h2" id="tech-title">Technical</h2>
-    <p class="pending__note ph">[THIS SECTION IS BUILT IN PASS 2: THE SYSTEM DIAGRAM, THE EXPLANATION, THE CODE LINK AND THE TOOLS]</p>
+
+    <header class="tech__head">
+      <p class="eyebrow">
+        <span class="eyebrow__num">03</span>
+        <span class="eyebrow__rule" aria-hidden="true"></span>
+        <span>Technical</span>
+      </p>
+      <h2 class="h2" id="tech-title">Technical</h2>
+    </header>
+
+    <!-- 1. SYSTEM DIAGRAM -------------------------------------------------
+         The diagram is in place (1920 × 1080). The frame takes the image's
+         own shape, so replacing the file needs no CSS; just add alt text
+         and, if the new file has a different pixel size, its width/height. -->
+    <figure class="tech__diagram reveal">
+      <a class="tech__zoom" href="assets/images/diagram.jpg" data-zoom aria-label="Enlarge the system diagram">
+        <span class="tech__screen">
+          <span class="tech__media">
+            <img src="assets/images/diagram.jpg" width="1920" height="1080" alt="[DESCRIBE THE SYSTEM DIAGRAM]" loading="lazy" decoding="async">
+          </span>
+          <span class="tech__zoom-tag"><span aria-hidden="true">+</span> Enlarge</span>
+        </span>
+      </a>
+    </figure>
+
+    <!-- 2. HOW IT WORKS --------------------------------------------------- -->
+    <div class="tech__how reveal" style="--i:1">
+      <h3 class="label">How it works</h3>
+      <p class="tech__copy">Each phone detects the user's interactions through touch, tilt, and sound, then sends this input to the shared system. The host device collects the inputs from all participating phones and uses them to update the larger collective creature. As more people interact with their individual creatures, the host creature continuously changes its shape, colour, and movement to reflect everyone's combined interactions.</p>
+    </div>
+
+    <!-- 3. SOURCE CODE -----------------------------------------------------
+         EDIT: replace the placeholder URL with the real repository. -->
+    <div class="tech__code reveal" style="--i:2">
+      <h3 class="label">Source code</h3>
+      <a class="tech__btn" href="https://github.com/sleepiitiffy/atelier-1-phase-2/blob/main/sketch.js" target="_blank" rel="noopener">
+        <span class="tech__gh" aria-hidden="true">
+          <svg viewBox="0 0 16 16" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </span>
+        <span class="tech__btn-label">View source code</span>
+        <span class="tech__btn-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    </div>
+
   </div>
 </section>
+
+<!-- The enlarged diagram. Opens from the system diagram above; the image is
+     copied in by script.js, so there is nothing to duplicate here. -->
+<dialog class="lightbox" id="diagram-lightbox" aria-label="System diagram, enlarged">
+  <div class="lightbox__box">
+    <button class="lightbox__close" type="button" data-close aria-label="Close the diagram">
+      <span aria-hidden="true">✕</span>
+    </button>
+    <div class="lightbox__media">
+      <img class="lightbox__img" alt="" decoding="async" hidden>
+      <div class="lightbox__empty" hidden>
+        <span class="frame__empty-label">System diagram</span>
+        <span class="frame__file">assets/images/diagram.jpg</span>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 </main>
 
@@ -469,6 +524,7 @@
   <style>
     .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
     .frame__media img { opacity: 1; }
+    .tech__media img { opacity: 1; }
     /* With scripts off the film is still playable, just without the poster. */
     .video__poster, .video__play, .video__tag, .video__len { display: none; }
     .video__file { display: block; }
