@@ -1,19 +1,24 @@
-Video files go here, if you would rather host the film yourself than embed
-it from YouTube or Vimeo.
+Your video goes here.
 
-Titled .mp4 (H.264) plays on iPhone, Android, Windows and Mac. A 30 second
-clip at 1080p is usually 8–15 MB; keep it under about 25 MB, or host it on
-YouTube and embed instead.
+In use:
 
-To use a file from here, replace the whole <div class="video glass"> block's
-placeholder in index.html with:
+  demo.mp4   3388 × 1272 (about 2.66:1), 34 seconds, 49 MB
 
-  <div class="video">
-    <video controls playsinline poster="assets/images/video-poster.jpg"
-           style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-      <source src="assets/videos/project-film.mp4" type="video/mp4">
-    </video>
-  </div>
+It is already wired into the film section of index.html: the glass frame
+shows its own poster and play button, and pressing play swaps in the film
+with the browser's own controls. To change the film, replace demo.mp4 or
+edit the src on the <video class="video__file"> line in index.html.
 
-Embedding is easier: put the YouTube or Vimeo embed URL in data-embed on the
-existing frame and the play button swaps in the player. Nothing to add here.
+Two things to watch if you swap it:
+
+  - The frame takes the film's shape from aspect-ratio on .video in
+    style.css (3388 / 1272). Set it to your film's width / height so
+    nothing is cropped or letterboxed.
+  - 49 MB is heavy: the file is only fetched when someone presses play,
+    but it still costs a lot of mobile data. A 34 second web cut at
+    1080p is usually 8–15 MB; HandBrake or `ffmpeg -crf 24` gets it there.
+    Keep the file under about 25 MB. GitHub refuses anything over 100 MB.
+
+Prefer YouTube or Vimeo? Clear the src above (or delete the <video>), put
+the embed URL in data-embed on the same frame in index.html, and the play
+button loads that player instead.

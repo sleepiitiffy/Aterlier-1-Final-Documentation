@@ -131,8 +131,9 @@
       <!-- -------------------------------------------------------------------
            KEY IMAGE — in place: assets/images/keyimage.jpg
            The file is wide (4000 × 1848) and the desktop frame is 3:2, so
-           about two thirds of its width is visible. To shift what stays in
-           view, set --hero-focus on .frame--hero in style.css (e.g. 30% 50%).
+           about two thirds of its width is visible. --hero-focus sets which
+           part stays in view on .frame--hero; --hero-air sets how far the
+           frame stops from the right edge of the screen.
            EDIT: alt text below, and the caption if it changes.
            ------------------------------------------------------------------- -->
       <figure class="frame frame--hero">
@@ -169,7 +170,8 @@
 
     <!-- EDIT: put your YouTube or Vimeo EMBED url in data-embed, e.g.
          data-embed="https://www.youtube-nocookie.com/embed/XXXXXXXXXXX"
-         Leave it empty and the play button just says the URL is missing. -->
+         Leave it empty and the play button uses the file below instead.
+         The film is assets/videos/demo.mp4 — swap the src to change it. -->
     <div class="video glass" data-video data-embed="">
       <div class="video__poster" aria-hidden="true">
         <span class="video__wash"></span>
@@ -187,6 +189,11 @@
       <p class="video__notice" id="videoNotice" hidden>
         <span class="ph">[ADD YOUR EMBED URL IN data-embed ON THIS FRAME]</span>
       </p>
+
+      <video class="video__file" src="assets/videos/demo.mp4"
+             controls playsinline preload="none" title="Project film">
+        Your browser cannot play this video.
+      </video>
     </div>
   </div>
 </section>
@@ -362,6 +369,9 @@
   <style>
     .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
     .frame__media img { opacity: 1; }
+    /* With scripts off the film is still playable, just without the poster. */
+    .video__poster, .video__play, .video__tag, .video__len { display: none; }
+    .video__file { display: block; }
   </style>
 </noscript>
 

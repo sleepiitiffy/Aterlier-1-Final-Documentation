@@ -30,9 +30,10 @@ Done:
   sits behind it small, dim and out of focus. Over the next ~72% of a screen of scrolling the
   inner block stays pinned: the title shrinks and settles low left, the image comes forward,
   sharpens and takes the right column, then the lede and meta fade in and the page carries on
-  normally. Under it: scrolling cue, film frame with a play button that swaps in a
-  YouTube/Vimeo iframe, description block, "Try the project" glass portal with a magnetic
-  button, four-image staggered gallery with hover zoom, glow, moving sheen and caption reveal.
+  normally. Under it: scrolling cue, film frame with a play button that plays
+  `assets/videos/demo.mp4` (or a YouTube/Vimeo embed if one is given), description block,
+  "Try the project" glass portal with a magnetic button, four-image staggered gallery with
+  hover zoom, glow, moving sheen and caption reveal.
 - Placeholder system: every editable string is `[IN BRACKETS]` with a dashed underline
   (`class="ph"`); every empty image frame prints the filename it wants.
 - Footer, skip link, focus rings, reduced-motion handling, no-JS fallback.
@@ -50,11 +51,11 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
 - Hero morph measured at 861, 1038, 1280, 1440, 1920 and 2816 px wide. At the top the
   title's inked area lands exactly on the content edges (e.g. 157→1269 at 1440) and is
   centred vertically; at the end it is back on the left column with a 20–36 px gap to the
-  frame. The frame's right edge now sits exactly on the visible edge of the screen at every
-  width (the scrollbar width is read in `script.js` as `--sbw`), it stays 72–483 px clear
-  of the bottom of the screen, and the page cannot be scrolled sideways (a programmatic
-  `scrollTo(120, …)` leaves `scrollX` at 0; `scrollWidth` equals `clientWidth`). No
-  overlap with the title or the lede at any of those widths.
+  frame. The frame steps out of the text column and stops 36–118 px short of the right
+  edge (`--hero-air`), so its right glass edge is always visible; it stays 228–507 px
+  clear of the bottom of the screen, and the page cannot be scrolled sideways
+  (`scrollWidth` equals `clientWidth`). No overlap with the title or the lede at any of
+  those widths.
 - The morph only runs at 861px and up with motion allowed. Under 861 the hero is the plain
   stacked layout and `script.js` writes no inline styles; with `prefers-reduced-motion: reduce`
   the tall stage collapses back to one screen and the morph is skipped.
@@ -62,13 +63,13 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
   the iframe with autoplay, fullscreen and title.
 - Key image: `assets/images/keyimage.jpg` loads (4000 × 1848, 332 KB), fades in via
   `is-loaded`, no layout shift, no console errors. On desktop the frame is landscape (3:2)
-  instead of portrait (4:5) and bleeds off the right edge of the screen, so it is about
-  twice the width of the text column: 695 × 474 at 1440, 935 × 634 at 1920, 1390 × 937 at
-  2816 × 1250. That shows 69.3% of the photo's width instead of 37%, and the crop window
-  runs from 15% to 85%, which keeps the bright mass. `--hero-focus` on `.frame--hero`
-  still moves the window. A `max-width: 112svh` guard stops the frame from outgrowing
-  short windows (at 1920 × 800 it stops at 896 px and leaves a 38 px gap at the right).
-  Under 861 the frame is still 4:5 and full width.
+  instead of portrait (4:5) and reaches past the text column, so it is wider than the
+  column it sits in: 635 × 434 at 1440, 854 × 580 at 1920, 1264 × 853 at 2816 × 1250.
+  That shows 69.3% of the photo's width instead of 37%, and the crop window runs from
+  15% to 85%, which keeps the bright mass. `--hero-focus` on `.frame--hero` still moves
+  the window, `--hero-air` sets the gap to the right edge (clamp(24px, 4.2vw, 120px)),
+  and a `max-width: 112svh` guard stops the frame from outgrowing short windows (at
+  1920 × 800 it stops at 896 px). Under 861 the frame is still 4:5 and full width.
 - Images now also show with JavaScript off (added to the `<noscript>` block).
 - The `index.html` hero block was found reverted to the placeholder version (image
   commented out, `.frame__empty` back) after an editor save; the `<img>` and the no-JS

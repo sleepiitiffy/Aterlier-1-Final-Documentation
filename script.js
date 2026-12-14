@@ -258,7 +258,17 @@
     const notice = video.querySelector('.video__notice');
 
     play?.addEventListener('click', () => {
+      const file = video.querySelector('.video__file');
       const embed = (video.dataset.embed || '').trim();
+
+      /* A local file in the frame wins: the button just starts it and the
+         browser's own controls take over. */
+      if (file) {
+        video.classList.add('is-playing');
+        file.play?.().catch(() => {});
+        file.focus?.();
+        return;
+      }
 
       if (!embed) {
         if (notice) {
