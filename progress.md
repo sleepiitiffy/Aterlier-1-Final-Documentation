@@ -15,7 +15,7 @@ Two jobs in this repo now:
 folder out of date. `AGENTS.md` still says "change only sketch.js" — that was true before this
 task and no longer is.
 
-## Built so far — pass 1 of 2
+## Built so far — pass 1, plus Section 02
 
 Done:
 
@@ -38,10 +38,22 @@ Done:
   hover zoom, glow, moving sheen and caption reveal.
 - Placeholder system: every editable string is `[IN BRACKETS]` with a dashed underline
   (`class="ph"`); every empty image frame prints the filename it wants.
+- Section 02 / Development: a three-stage vertical timeline at `#development`, oldest first —
+  01 Phase 1 "First Version", 02 Phase 2 "Playtest 1", 03 Phase 2 "Playtest 2". An `<ol>` holds
+  the stages; a 1px glowing spine runs through the numbered glass chips in a left rail and each
+  stage's segment reaches down into the next chip (after 03 it fades out over 110 px). Every
+  stage is a large image frame plus a frosted, colour-washed panel: phase label, title, short
+  description, then "Testing observations" and either "Ideas moving forward" (stage 01) or
+  "Changes after testing" (02, 03). Image and panel swap sides each stage (left / right / left).
+  On wide screens the image window stretches to the panel's height so nothing hangs; below
+  1041 px the two stack, image first, at 4:3. Stage text uses the shared `--copy-size` /
+  1.62. All descriptions, observations, changes, the intro and the three captions are
+  `[BRACKETED]` `class="ph"` placeholders; the image slots print `assets/images/dev-01.jpg` …
+  `dev-03.jpg` with a commented `<img>` above each empty panel, ready to swap in.
 - Footer, skip link, focus rings, reduced-motion handling, no-JS fallback.
 
-Not built yet (pass 2): Section 02 / Development and Section 03 / Technical. Both are stubs at
-the bottom of `index.html` with a dashed "built in pass 2" note.
+Not built yet (pass 2): Section 03 / Technical. It is the last stub at the bottom of
+`index.html` with a dashed "built in pass 2" note.
 
 ## How it was checked
 
@@ -111,13 +123,27 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
   at 861–2816 px. The small `margin-top` offsets (clamp 18–50 px on 02, 14–40 px on 04)
   keep the top edges staggered instead of a plain grid. Phones stay a single column with
   the 78% / 86% sideways offsets.
+- Development timeline measured at 390, 800, 1041, 1200, 1440 and 1920 px. From 1041 px up the
+  frame and its panel are exactly the same height (449 / 439 at 1041, 526 / 532 at 1440,
+  515 / 574 at 1920), because the frame stretches to the row; the image window inside is
+  431 × 390, 504 × 480 and 493 × 522. Panel widths are 368 / 431 / 423, the 46 px gap between
+  image and panel is clear, and the panel never leaves the shell (0 px horizontal overflow at
+  all six sizes). The number chips sit on the rail centre (rail 78 / 56 / 40 px wide, chip 32 px
+  on phones) and each spine segment lines up with the chip below it. Below 1041 px each stage
+  stacks — 661 × 530 image over a 661 × 338 panel at 800, 285 × 247 over 285 × 440 at 390.
+  Section height: 2340 px at 1440, 3258 at 800, 2689 at 390.
+- The reveal adds `is-in` to both the frame and the panel as each stage comes into view; the
+  image zoom is applied to the picture inside `.frame__media` (not to the media itself), so it
+  stays clipped by the rounded window — the empty panel measured 679 × 510 inside a 647 × 485
+  window at 800 px — and never reaches the caption underneath.
 - Images now also show with JavaScript off (added to the `<noscript>` block).
 - The `index.html` hero block was found reverted to the placeholder version (image
   commented out, `.frame__empty` back) after an editor save; the `<img>` and the no-JS
   rule were restored. If the image ever disappears again, check that the `<img>` in
   `.frame--hero` is not commented out.
 - Not checked by eye: no screenshots were possible in this session. The colours, the egg
-  frame, the density of the grain and the feel of the scroll morph are unverified visually.
+  frame, the density of the grain, the feel of the scroll morph and the new timeline's glow
+  are unverified visually.
 
 ## What is next
 
@@ -127,9 +153,14 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
    the photo, and whether the opening title is as wide as you want it (it stops at the text
    column, not the screen edge — say the word and it can bleed to the very edges). The hero
    morph is desktop-only; on a phone the page opens on the plain layout.
-2. Pass 2: the Development timeline (three stages, scroll-filling spine) and the Technical
-   section (click-to-enlarge diagram in a `<dialog>` lightbox, code button, tools chips).
-3. Fill in placeholders. Start with `assets/images/` — see the README in that folder.
+2. Look at Section 02 / Development on a laptop and a phone: whether the spine and the three
+   numbered chips read clearly, whether the alternating image/panel rhythm looks right, and
+   whether the frosted panels are dark enough beside the (still empty) image windows. The three
+   image slots are 4:3 placeholders — swapping in a real screenshot means setting
+   `.stage__frame .frame__media` to that file's shape.
+3. Pass 2: the Technical section (click-to-enlarge diagram in a `<dialog>` lightbox, code
+   button, tools chips).
+4. Fill in placeholders. Start with `assets/images/` — see the README in that folder.
 
 ## Replace-your-content checklist
 
@@ -142,4 +173,6 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
 | Live project URL | `href` on `.cta__btn` — done, points at the phase-2 Pages build |
 | Device chips, instructions | `.cta__requires` |
 | Four stills | `assets/images/still1.png`–`still4.png`, `.gallery` — in place; add `alt` text |
+| Three development images | `assets/images/dev-01.jpg` … `dev-03.jpg` in `.dev__stages` — placeholders; set each frame's `aspect-ratio` to the file |
+| Stage descriptions, observations, changes | `.stage__body` text in `#development` |
 | Course, year, credits | footer |

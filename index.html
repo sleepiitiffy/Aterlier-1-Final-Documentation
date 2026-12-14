@@ -7,7 +7,7 @@
 <title>Traces of Light — Documentation</title>
 
 <!-- EDIT: one sentence about the project, used by search engines and link previews. -->
-<meta name="description" content="[ADD ONE-SENTENCE DESCRIPTION OF THE PROJECT]">
+<meta name="description" content="Documentation site for Traces of Light, an interactive digital creature that evolves through collective interactions.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06050b">
 
@@ -25,8 +25,8 @@
   TRACES OF LIGHT — documentation site
   ============================================================================
 
-  PASS 1 of 2 is built: the atmosphere, the navigation, and every part of
-  Section 01 / Overview. Development and Technical are stubs at the bottom.
+  Sections 01 and 02 are built: the atmosphere, the navigation, the Overview
+  and the Development timeline. Technical is the remaining stub.
 
   ---------------------------------------------------------------------------
   WHAT TO REPLACE (search for "EDIT:" to jump to each one)
@@ -37,7 +37,7 @@
   4.  DESCRIPTION      three <p class="ph"> inside #about
   5.  TRY THE PROJECT  href on .cta__btn, the device chips, the instructions
   6.  STILLS           four <figure class="frame"> inside .gallery
-  7.  DEVELOPMENT      built in pass 2
+  7.  DEVELOPMENT      three stages: images, descriptions, observations, changes
   8.  TECHNICAL        built in pass 2
 
   ---------------------------------------------------------------------------
@@ -244,7 +244,7 @@
         <!-- EDIT: what someone needs in front of them. Delete any chip you don't use. -->
         <span class="chip">Computer & Phone</span>
         <span class="chip">One Host Device Needed</span>
-        <span class="chip">up to 6 people</span>
+        <span class="chip">up to 8 people</span>
         <p class="cta__note">Open the website on a large screen first to create the host creature. Then, have other participants open the same link on their phones to join as players. Use your fingers to tap, drag, and pinch your creature, or tilt and shake your phone to interact with it. Each player's interactions contribute to the shared creature displayed on the host screen.</p>
       </div>
     </div>
@@ -309,17 +309,146 @@
 </section>
 
 <!-- ==========================================================================
-     SECTION 02 — DEVELOPMENT  (pass 2)
+     SECTION 02 — DEVELOPMENT
      ========================================================================== -->
-<section class="section pending" id="development" data-section="development" aria-labelledby="dev-title">
+<section class="section dev" id="development" data-section="development" aria-labelledby="dev-title">
   <div class="shell">
-    <p class="eyebrow">
-      <span class="eyebrow__num">02</span>
-      <span class="eyebrow__rule" aria-hidden="true"></span>
-      <span>Development</span>
-    </p>
-    <h2 class="h2" id="dev-title">Development</h2>
-    <p class="pending__note ph">[THIS SECTION IS BUILT IN PASS 2: THE THREE STAGES, THEIR DATES, IMAGES, OBSERVATIONS AND CHANGES]</p>
+
+    <header class="dev__head">
+      <p class="eyebrow">
+        <span class="eyebrow__num">02</span>
+        <span class="eyebrow__rule" aria-hidden="true"></span>
+        <span>Development</span>
+      </p>
+      <h2 class="h2" id="dev-title">Three <em>stages</em></h2>
+      <p class="dev__intro ph">
+        [ONE OR TWO SENTENCES: HOW THE IDEA MOVED FROM THE FIRST VERSION TO THE
+        SECOND PHASE 2 PLAYTEST]
+      </p>
+    </header>
+
+    <!-- EDIT: three stages, oldest first. Each one has:
+           - an image slot: assets/images/dev-01.jpg … dev-03.jpg
+             (swap the empty panel for the commented <img>, then set the ratio
+             on .stage__frame .frame__media in style.css to the file's shape)
+           - a short description
+           - testing observations
+           - what changed afterwards
+         Everything in [BRACKETS] is yours to replace. -->
+    <ol class="dev__stages">
+
+      <li class="stage stage--1">
+        <div class="stage__rail" aria-hidden="true">
+          <span class="stage__num">01</span>
+        </div>
+
+        <div class="stage__inner">
+          <figure class="frame stage__frame reveal">
+            <div class="frame__media">
+              <div class="frame__empty">
+                <span class="frame__empty-label">Stage 01 image</span>
+                <span class="frame__file">assets/images/dev-01.jpg</span>
+              </div>
+              <!-- <img src="assets/images/dev-01.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+              <span class="frame__sheen" aria-hidden="true"></span>
+            </div>
+            <figcaption class="frame__cap"><span class="ph">[CAPTION: WHAT THIS IMAGE SHOWS]</span></figcaption>
+          </figure>
+
+          <div class="stage__body reveal" style="--i:1">
+            <p class="stage__phase">Phase 1</p>
+            <h3 class="stage__title">First Version</h3>
+            <p class="stage__text">The first version was a luminescent creature on a webpage that changed into different organic shapes when users tapped it.</p>
+
+            <dl class="stage__notes">
+              <div class="stage__note">
+                <dt>Testing observations</dt>
+                <dd class=>Many people naturally tried tilting and shaking their phones, showing me that they wanted more ways to interact with the creature.</dd>
+              </div>
+              <div class="stage__note">
+                <dt>Ideas moving forward</dt>
+                <dd class=>I wanted to add more interactions, improve the creature's movements, and explore connecting multiple creatures across different devices.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </li>
+
+      <li class="stage stage--2">
+        <div class="stage__rail" aria-hidden="true">
+          <span class="stage__num">02</span>
+        </div>
+
+        <div class="stage__inner">
+          <figure class="frame stage__frame reveal">
+            <div class="frame__media">
+              <div class="frame__empty">
+                <span class="frame__empty-label">Stage 02 image</span>
+                <span class="frame__file">assets/images/dev-02.jpg</span>
+              </div>
+              <!-- <img src="assets/images/dev-02.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+              <span class="frame__sheen" aria-hidden="true"></span>
+            </div>
+            <figcaption class="frame__cap"><span class="ph">[CAPTION: WHAT THIS IMAGE SHOWS]</span></figcaption>
+          </figure>
+
+          <div class="stage__body reveal" style="--i:1">
+            <p class="stage__phase">Phase 2</p>
+            <h3 class="stage__title">Playtest 1</h3>
+            <p class="stage__text">This version connected individual creatures from multiple devices to one larger shared creature displayed on a host screen. Users could interact through tapping, dragging, and tilting their phones.</p>
+
+            <dl class="stage__notes">
+              <div class="stage__note">
+                <dt>Testing observations</dt>
+                <dd class=>Participants described the creatures as living cells or bacteria and enjoyed seeing how their interactions affected the larger creature. However, there was some confusion about which device acted as the host.</dd>
+              </div>
+              <div class="stage__note">
+                <dt>Changes after testing</dt>
+                <dd class=>I wanted to make the host and player roles clearer and improve the setup so users could understand how to join and interact.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </li>
+
+      <li class="stage stage--3">
+        <div class="stage__rail" aria-hidden="true">
+          <span class="stage__num">03</span>
+        </div>
+
+        <div class="stage__inner">
+          <figure class="frame stage__frame reveal">
+            <div class="frame__media">
+              <div class="frame__empty">
+                <span class="frame__empty-label">Stage 03 image</span>
+                <span class="frame__file">assets/images/dev-03.jpg</span>
+              </div>
+              <!-- <img src="assets/images/dev-03.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+              <span class="frame__sheen" aria-hidden="true"></span>
+            </div>
+            <figcaption class="frame__cap"><span class="ph">[CAPTION: WHAT THIS IMAGE SHOWS]</span></figcaption>
+          </figure>
+
+          <div class="stage__body reveal" style="--i:1">
+            <p class="stage__phase">Phase 2</p>
+            <h3 class="stage__title">Playtest 2</h3>
+            <p class="stage__text">This version improved the host and player setup and made the interactions feel more responsive and satisfying. Participants could interact with their own creatures while contributing to the larger shared creature.</p>
+
+            <dl class="stage__notes">
+              <div class="stage__note">
+                <dt>Testing observations</dt>
+                <dd class=>Participants found the experience fun and enjoyable. They especially liked the phone tilting interactions and how the creature responded to their movements. Some suggested adding sound, more colour variations, and stronger dragging effects.</dd>
+              </div>
+              <div class="stage__note">
+                <dt>Changes after testing</dt>
+                <dd class=>I wanted to improve the dragging effects, add more colour variations, and explore sound interactions. I also decided to keep the creature within its current boundaries to leave room for a future physical sculpture.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </li>
+
+    </ol>
   </div>
 </section>
 
