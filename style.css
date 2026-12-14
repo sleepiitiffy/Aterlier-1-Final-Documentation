@@ -40,6 +40,8 @@
 
   --shell: 1240px;
   --gutter: clamp(20px, 4.6vw, 64px);
+  /* set by script.js: width of the scrollbar, 0 on overlay-scrollbar systems */
+  --sbw: 0px;
   --ease: cubic-bezier(.22, .68, .16, 1);
 
   /* set by script.js: 0 → 1 across the viewport */
@@ -748,9 +750,15 @@ a { color: inherit; text-decoration: none; }
   margin-top: 0;
 }
 .frame--hero .frame__media {
-  aspect-ratio: 4 / 5;
-  max-height: 56svh;
+  /* Wide, not tall: the photo is 2.165:1, so a 3:2 window keeps about
+     two thirds of it instead of the third the old portrait frame did. */
+  aspect-ratio: 3 / 2;
   border-radius: inherit;
+}
+/* The key image is wide; the frame is tall. This is where it sits inside the
+   crop — change the two percentages to reframe (0% 50% = left edge, etc.). */
+.frame--hero .frame__media img {
+  object-position: var(--hero-focus, 50% 50%);
 }
 .frame--hero .frame__cap {
   position: absolute;
@@ -850,6 +858,11 @@ a { color: inherit; text-decoration: none; }
     transform-origin: 50% 50%;
     will-change: transform, opacity;
     backface-visibility: hidden;
+    /* The key image leaves the text column and runs to the right edge of the
+       screen, so it is roughly twice as wide as the column it sits in. The
+       max-width keeps it from growing taller than ~75svh on short windows. */
+    margin-right: calc(-1 * (max((100vw - var(--sbw) - var(--shell)) / 2, 0px) + var(--gutter)));
+    max-width: 112svh;
   }
 }
 

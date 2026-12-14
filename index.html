@@ -7,7 +7,7 @@
 <title>Traces of Light — Documentation</title>
 
 <!-- EDIT: one sentence about the project, used by search engines and link previews. -->
-<meta name="description" content="An interactive digital creature that lives across multiple phones, evolving and transforming through the collective interactions of the people who engage with it.">
+<meta name="description" content="[ADD ONE-SENTENCE DESCRIPTION OF THE PROJECT]">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06050b">
 
@@ -116,7 +116,7 @@
         </h1>
 
         <!-- EDIT: one sentence. What is it, in your words? -->
-        <p class="hero__lede ph">[ADD ONE-SENTENCE DESCRIPTION OF THE PROJECT]</p>
+        <p class="hero__lede ph">An interactive digital creature that lives across multiple phones, evolving and transforming through the collective interactions of the people who engage with it.</p>
 
         <!-- EDIT: change or delete these three. -->
         <p class="hero__meta">
@@ -129,20 +129,19 @@
       </div>
 
       <!-- -------------------------------------------------------------------
-           KEY IMAGE
-           EDIT: drop your file at assets/images/hero.jpg, then delete the
-           .frame__empty block and uncomment the <img> underneath it.
+           KEY IMAGE — in place: assets/images/keyimage.jpg
+           The file is wide (4000 × 1848) and the desktop frame is 3:2, so
+           about two thirds of its width is visible. To shift what stays in
+           view, set --hero-focus on .frame--hero in style.css (e.g. 30% 50%).
+           EDIT: alt text below, and the caption if it changes.
            ------------------------------------------------------------------- -->
       <figure class="frame frame--hero">
         <div class="frame__media">
-          <div class="frame__empty">
-            <span class="frame__empty-label">Key image</span>
-            <span class="frame__file">assets/images/hero.jpg</span>
-          </div>
-          <!-- <img src="assets/images/hero.jpg" alt="[DESCRIBE THE KEY IMAGE]" fetchpriority="high" decoding="async"> -->
+          <img src="assets/images/keyimage.jpg" width="4000" height="1848"
+               alt="[DESCRIBE THE KEY IMAGE]" fetchpriority="high" decoding="async">
           <span class="frame__sheen" aria-hidden="true"></span>
         </div>
-        <figcaption class="frame__cap"><span class="ph">[KEY IMAGE CAPTION]</span></figcaption>
+        <figcaption class="frame__cap"><span>Group of people interacting with the digital creature on their phones.</span></figcaption>
       </figure>
 
       <span class="hero__ghost" aria-hidden="true"></span>
@@ -239,7 +238,7 @@
       <div class="cta__requires">
         <!-- EDIT: what someone needs in front of them. Delete any chip you don't use. -->
         <span class="chip ph">Computer & Phone</span>
-        <span class="chip ph">[HOW MANY PEOPLE]</span>
+        <span class="chip ph">6 People</span>
         <span class="chip ph">[TIME]</span>
         <p class="cta__note ph">[ADD INSTRUCTIONS: WHAT SHOULD SOMEONE DO, AND WITH WHAT?]</p>
       </div>
@@ -269,7 +268,7 @@
             <span class="frame__empty-label">Still 01</span>
             <span class="frame__file">assets/images/still-01.jpg</span>
           </div>
-          <!-- <img src="assets/images/still-01.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+          <img src="assets/images/keyimage.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async">
           <span class="frame__sheen" aria-hidden="true"></span>
           <span class="frame__id">01</span>
         </div>
@@ -362,6 +361,7 @@
 <noscript>
   <style>
     .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .frame__media img { opacity: 1; }
   </style>
 </noscript>
 

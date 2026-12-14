@@ -47,16 +47,33 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
   .46 to .54 to pass contrast). Re-run after the hero change: still 100 / 100 / 100.
 - Layout measured at 320, 390, 834, 1024 and 1440 px wide: no horizontal scrolling, no
   overlapping text, navigation pill fits at every width, scroll cue sits clear of the meta line.
-- Hero morph measured at 861, 1038, 1280 and 1920 px wide. At the top the title's inked area
-  lands exactly on the content edges (e.g. 157→1269 at 1440) and is centred vertically; at the
-  end it is back on the left column (157→~735) with the image at its old resting box. No
-  horizontal scroll at any point in the transition, and scrolling back to the top restores the
-  opening frame exactly.
+- Hero morph measured at 861, 1038, 1280, 1440, 1920 and 2816 px wide. At the top the
+  title's inked area lands exactly on the content edges (e.g. 157→1269 at 1440) and is
+  centred vertically; at the end it is back on the left column with a 20–36 px gap to the
+  frame. The frame's right edge now sits exactly on the visible edge of the screen at every
+  width (the scrollbar width is read in `script.js` as `--sbw`), it stays 72–483 px clear
+  of the bottom of the screen, and the page cannot be scrolled sideways (a programmatic
+  `scrollTo(120, …)` leaves `scrollX` at 0; `scrollWidth` equals `clientWidth`). No
+  overlap with the title or the lede at any of those widths.
 - The morph only runs at 861px and up with motion allowed. Under 861 the hero is the plain
   stacked layout and `script.js` writes no inline styles; with `prefers-reduced-motion: reduce`
   the tall stage collapses back to one screen and the morph is skipped.
 - Video placeholder: empty `data-embed` shows the "add your URL" notice; a filled one creates
   the iframe with autoplay, fullscreen and title.
+- Key image: `assets/images/keyimage.jpg` loads (4000 × 1848, 332 KB), fades in via
+  `is-loaded`, no layout shift, no console errors. On desktop the frame is landscape (3:2)
+  instead of portrait (4:5) and bleeds off the right edge of the screen, so it is about
+  twice the width of the text column: 695 × 474 at 1440, 935 × 634 at 1920, 1390 × 937 at
+  2816 × 1250. That shows 69.3% of the photo's width instead of 37%, and the crop window
+  runs from 15% to 85%, which keeps the bright mass. `--hero-focus` on `.frame--hero`
+  still moves the window. A `max-width: 112svh` guard stops the frame from outgrowing
+  short windows (at 1920 × 800 it stops at 896 px and leaves a 38 px gap at the right).
+  Under 861 the frame is still 4:5 and full width.
+- Images now also show with JavaScript off (added to the `<noscript>` block).
+- The `index.html` hero block was found reverted to the placeholder version (image
+  commented out, `.frame__empty` back) after an editor save; the `<img>` and the no-JS
+  rule were restored. If the image ever disappears again, check that the `<img>` in
+  `.frame--hero` is not commented out.
 - Not checked by eye: no screenshots were possible in this session. The colours, the egg
   frame, the density of the grain and the feel of the scroll morph are unverified visually.
 
@@ -76,7 +93,7 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
 | What | Where |
 |---|---|
 | Title, meta description | top of `index.html` |
-| Key image | `assets/images/hero.jpg`, hero `<figure>` |
+| Key image | `assets/images/keyimage.jpg` — in place; add `alt` text and check the crop |
 | Film | `data-embed` on `.video` in `index.html` |
 | Three description paragraphs | `#about` |
 | Live project URL | `href` on `.cta__btn` |

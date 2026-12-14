@@ -24,6 +24,16 @@
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const lerp = (a, b, t) => a + (b - a) * t;
 
+  /* The hero key image bleeds to the right edge of the screen. `100vw`
+     includes the scrollbar on Windows and Linux, so publish the real
+     scrollbar width and let the CSS subtract it: the image ends exactly at
+     the visible edge instead of 15px underneath the scrollbar. */
+  const setScrollbarWidth = () => {
+    root.style.setProperty('--sbw', `${window.innerWidth - root.clientWidth}px`);
+  };
+  setScrollbarWidth();
+  window.addEventListener('resize', setScrollbarWidth, { passive: true });
+
   /* 02 — ATMOSPHERE ------------------------------------------------------ */
 
   /* Big out-of-focus lights. Depth 0 → 1: 1 travels furthest with the
