@@ -1263,27 +1263,35 @@ a { color: inherit; text-decoration: none; }
   align-items: start;
 }
 
-.g--1 { grid-column: 1 / span 6; --r: 34px 60px 38px 54px; }
+/* Four different shapes, packed into two rows. Column spans are chosen so each
+   pair lands at a similar height: the tall phone still (4 cols) sits against
+   the wide one (8 cols), the near-square against the portrait. The old 6/5/4/7
+   spans left a half-screen hole under still 02, because the tall image set the
+   height of the whole row. */
+.g--1 { grid-column: 1 / span 4; --r: 34px 60px 38px 54px; }
 .g--2 {
-  grid-column: 8 / -1;
-  margin-top: clamp(32px, 8vh, 110px);
+  grid-column: 5 / -1;
+  margin-top: clamp(18px, 3.4vh, 50px);
   --r: 52px 32px 58px 34px;
 }
 .g--3 {
-  grid-column: 2 / span 4;
-  margin-top: clamp(8px, 2.4vh, 26px);
+  grid-column: 1 / span 7;
+  margin-top: 0;
   --r: 30px 48px 32px 44px;
 }
 .g--4 {
-  grid-column: 6 / -1;
-  margin-top: clamp(40px, 9vh, 120px);
+  grid-column: 8 / -1;
+  margin-top: clamp(14px, 2.8vh, 40px);
   --r: 44px 36px 52px 40px;
 }
 
-.g--1 .frame__media { aspect-ratio: 4 / 5; }
-.g--2 .frame__media { aspect-ratio: 1 / 1; }
-.g--3 .frame__media { aspect-ratio: 3 / 4; }
-.g--4 .frame__media { aspect-ratio: 16 / 10; }
+/* Each frame follows the pixel shape of its file (width / height), so
+   object-fit: cover never crops. Keep these in step with the width and
+   height attributes in index.html if you swap an image. */
+.g--1 .frame__media { aspect-ratio: 451 / 812; }
+.g--2 .frame__media { aspect-ratio: 1590 / 1229; }
+.g--3 .frame__media { aspect-ratio: 1276 / 1123; }
+.g--4 .frame__media { aspect-ratio: 461 / 527; }
 
 
 /* 12 — PENDING + FOOTER -------------------------------------------------- */
@@ -1426,7 +1434,6 @@ a { color: inherit; text-decoration: none; }
   }
   .g--2 { width: 78%; justify-self: end; }
   .g--3 { width: 86%; justify-self: start; }
-  .g--1 .frame__media, .g--2 .frame__media, .g--3 .frame__media { aspect-ratio: 4 / 5; }
 }
 
 @media (max-width: 620px) {

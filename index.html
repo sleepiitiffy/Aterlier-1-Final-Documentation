@@ -262,61 +262,46 @@
       <span class="stills__count">04 <span aria-hidden="true">/</span> Images</span>
     </div>
 
-    <!-- EDIT: four images. Same swap as the key image: files in
-         assets/images/, then uncomment the <img> and delete .frame__empty.
-         Each one wants a different shape, so keep them in these four slots. -->
+    <!-- EDIT: four images, still1.png–still4.png in assets/images/. Each frame
+         takes its file's own shape (the aspect-ratio lives with the .g--N rules
+         in style.css). Swapping a file? Update width/height here and the ratio
+         there, and nothing will crop. -->
     <div class="gallery">
 
       <figure class="frame g g--1 reveal">
         <div class="frame__media">
-          <div class="frame__empty">
-            <span class="frame__empty-label">Still 01</span>
-            <span class="frame__file">assets/images/still-01.jpg</span>
-          </div>
-          <img src="assets/images/keyimage.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async">
+          <img src="assets/images/still1.png" width="451" height="812" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async">
           <span class="frame__sheen" aria-hidden="true"></span>
           <span class="frame__id">01</span>
         </div>
-        <figcaption class="frame__cap"><span class="ph">[CAPTION 01]</span></figcaption>
+        <figcaption class="frame__cap"><span class=>Person interacting with creature on their phone</span></figcaption>
       </figure>
 
       <figure class="frame g g--2 reveal" style="--i:1">
         <div class="frame__media">
-          <div class="frame__empty">
-            <span class="frame__empty-label">Still 02</span>
-            <span class="frame__file">assets/images/still-02.jpg</span>
-          </div>
-          <!-- <img src="assets/images/still-02.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+          <img src="assets/images/still2.png" width="1590" height="1229" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async">
           <span class="frame__sheen" aria-hidden="true"></span>
           <span class="frame__id">02</span>
         </div>
-        <figcaption class="frame__cap"><span class="ph">[CAPTION 02]</span></figcaption>
+        <figcaption class="frame__cap"><span class=>host device screen</span></figcaption>
       </figure>
 
       <figure class="frame g g--3 reveal" style="--i:2">
         <div class="frame__media">
-          <div class="frame__empty">
-            <span class="frame__empty-label">Still 03</span>
-            <span class="frame__file">assets/images/still-03.jpg</span>
-          </div>
-          <!-- <img src="assets/images/still-03.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+          <img src="assets/images/still3.png" width="1276" height="1123" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async">
           <span class="frame__sheen" aria-hidden="true"></span>
           <span class="frame__id">03</span>
         </div>
-        <figcaption class="frame__cap"><span class="ph">[CAPTION 03]</span></figcaption>
+        <figcaption class="frame__cap"><span class=>player device screen</span></figcaption>
       </figure>
 
       <figure class="frame g g--4 reveal" style="--i:3">
         <div class="frame__media">
-          <div class="frame__empty">
-            <span class="frame__empty-label">Still 04</span>
-            <span class="frame__file">assets/images/still-04.jpg</span>
-          </div>
-          <!-- <img src="assets/images/still-04.jpg" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async"> -->
+          <img src="assets/images/still4.png" width="461" height="527" alt="[DESCRIBE THIS IMAGE]" loading="lazy" decoding="async">
           <span class="frame__sheen" aria-hidden="true"></span>
           <span class="frame__id">04</span>
         </div>
-        <figcaption class="frame__cap"><span class="ph">[CAPTION 04]</span></figcaption>
+        <figcaption class="frame__cap"><span class=>group of players gathered together interacting with their creatures</span></figcaption>
       </figure>
 
     </div>

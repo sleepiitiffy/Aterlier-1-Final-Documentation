@@ -95,6 +95,22 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
   tall, at the top of the hero and at the end of the morph; the meta is deliberately
   hidden under 400 px. (Before the grid-row fix the head fell into a second row and the
   meta line ended up down among the scroll cue.)
+- Stills: `still1.png`–`still4.png` (451 × 812, 1590 × 1229, 1276 × 1123, 461 × 527) fill the
+  four `.g--N` frames now. The key-image stand-in in slot 01 and the three empty panels are
+  gone. Each frame's `aspect-ratio` is the file's own pixel shape, so `object-fit: cover`
+  never crops: 320 × 576 / 705 × 545 / 609 × 536 / 416 × 476 at 1440, and 321 × 578 /
+  321 × 248 / 321 × 283 / 321 × 367 at 390, all four matching their `naturalWidth /
+  naturalHeight`. The old ≤860 rule that forced 4:5 on 01–03 was removed, so phones see the
+  real shapes too. Alt text is still the `[DESCRIBE THIS IMAGE]` placeholder four times.
+  No horizontal overflow from 390 to 2816 px.
+- The gallery spans are 4 / 8 / 7 / 5 columns on purpose: the tall phone still (4) faces
+  the wide one (8), the near-square (7) faces the portrait (5), so each pair comes out the
+  same height and the row bottoms line up within 0–34 px. With the first set of spans
+  (6 / 5 / 4 / 7) the tall image alone set the height of row one and left a ~600 px hole
+  under still 02 before still 04 could start; now the still 02 → still 04 air is 64–86 px
+  at 861–2816 px. The small `margin-top` offsets (clamp 18–50 px on 02, 14–40 px on 04)
+  keep the top edges staggered instead of a plain grid. Phones stay a single column with
+  the 78% / 86% sideways offsets.
 - Images now also show with JavaScript off (added to the `<noscript>` block).
 - The `index.html` hero block was found reverted to the placeholder version (image
   commented out, `.frame__empty` back) after an editor save; the `<img>` and the no-JS
@@ -125,5 +141,5 @@ the bottom of `index.html` with a dashed "built in pass 2" note.
 | Three description paragraphs | `#about` |
 | Live project URL | `href` on `.cta__btn` — done, points at the phase-2 Pages build |
 | Device chips, instructions | `.cta__requires` |
-| Four stills | `assets/images/still-0N.jpg`, `.gallery` |
+| Four stills | `assets/images/still1.png`–`still4.png`, `.gallery` — in place; add `alt` text |
 | Course, year, credits | footer |
